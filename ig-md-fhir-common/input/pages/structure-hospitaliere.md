@@ -162,6 +162,23 @@ consommateurs.
 | Lit | Type de lit (9 valeurs : standard, bébé, hospitalisation, isolement, pédiatrie, soins, urgences, chirurgie, rééducation), indicateur lit de séances, date d'indisponibilité, type d'autorisation |
 | Toutes (Organization et Location) | `StrHCodeInterneExtension` — code interne SIH source, générique |
 
+### Lettres budgétaires d'une entité juridique
+
+La nomenclature nationale des lettres budgétaires (instruction M21) est le CodeSystem `lettre-budgetaire-cs`. Chaque
+entité juridique retient parmi ces lettres celles que ses secteurs budgétaires, centres de responsabilité et unités
+fonctionnelles peuvent porter. Cette sélection est publiée en un `ValueSet` par entité juridique
+(`LettreBudgetaireEntiteJuridiqueProfile`) qui sélectionne des concepts du CodeSystem :
+
+| Élément | Porté par |
+|---|---|
+| Entité juridique propriétaire | extension `lbej-entite-juridique` du `ValueSet` |
+| Lettre | `compose.include.concept.code` |
+| Libellé | `compose.include.concept.display`, celui de la lettre nationale, jamais saisi |
+| Début et fin de validité de la lettre retenue | extensions `lbej-date-debut-validite` et `lbej-date-fin-validite` du concept |
+
+Une lettre retirée de la liste garde son historique et reçoit une date de fin. Les informations propres à
+l'implémentation CPage (code transmis au comptable public, SIRET, créancier SEPA...) sont ajoutées par l'IG CPage.
+
 ### L'opération `$hierarchy`
 
 `GET /Organization/$hierarchy` est une **opération FHIR personnalisée**, sans équivalent natif dans
