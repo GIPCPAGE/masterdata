@@ -17,7 +17,7 @@
 //   TVAIET           → identifier[tva]
 //   (libellé de diffusion) → extension[libelleDiffusion] (strh-libelle-diffusion, commune à la structure)
 //   (bureau distributeur)  → address.line.extension[bureauDistributeur] (HL7 ADXP deliveryInstallationArea)
-//   SSSA_SESASSA     → extension[secteurSanitaire]
+//   SSSA_SESASSA     → extension[secteurSanitaire] (référence vers SecteurSanitaireProfile)
 //   CNAFET           → extension[codeNaf]
 //   EANGET           → identifier[eanGencod]
 //   LILOET           → extension[libelleLocalisation]
@@ -165,7 +165,7 @@ La période est portée par l'extension `usePeriod` (organization-period, hérit
     EGCoeffTransitionT2AExtension    named coefficientTransitionT2A 0..1 MS
 
 * extension[codeValidite]            ^short = "Code validité (INVAET : F=Fermé / I=Invalide / V=Valide)"
-* extension[secteurSanitaire]        ^short = "Secteur sanitaire (SSSA_SESASSA — FK SSSA)"
+* extension[secteurSanitaire]        ^short = "Secteur sanitaire (référence, SSSA_SESASSA — FK SSSA)"
 * extension[codeNaf]                 ^short = "Code NAF (CNAFET — 6 chars)"
 * extension[libelleLocalisation]     ^short = "Libellé de localisation (LILOET — 40 chars)"
 * extension[indicateurSae]           ^short = "Déclarer séparément dans la SAE (DSAEET : O/N)"
