@@ -10,6 +10,8 @@
 //   tenant (entité juridique)   → extension[entiteJuridique]
 //   lettre                      → compose.include.concept.code
 //   libellé de la lettre        → compose.include.concept.display (celui de la lettre nationale, jamais saisi)
+//   libellé court de la lettre  → compose.include.concept.designation (usage SNOMED 900000000000013009, celui de la lettre
+//                                 nationale, jamais saisi) : le module qui reçoit la lettre crée sa ligne en une fois
 //   date_debut_validite         → compose.include.concept.extension[dateDebutValidite]
 //   date_fin_validite           → compose.include.concept.extension[dateFinValidite]
 
@@ -21,6 +23,9 @@ Description: """
 ValueSet des lettres budgétaires retenues par une entité juridique, qui sélectionne des concepts du CodeSystem
 `lettre-budgetaire-cs` (nomenclature nationale de l'instruction M21). Il ne contient aucune lettre propre à l'entité
 juridique : la lettre et son libellé sont ceux de la nomenclature nationale.
+
+Le concept porte aussi les deux libellés de la lettre nationale (`display` pour le libellé complet, désignation d'usage pour
+le libellé court), pour qu'un système qui reçoit la lettre puisse la créer sans relire la nomenclature nationale.
 
 Chaque concept porte la période pendant laquelle l'entité juridique retient la lettre. Une lettre retirée de la liste
 garde son historique et reçoit une date de fin de validité.
@@ -36,6 +41,11 @@ garde son historique et reçoit une date de fin de validité.
 * compose.include.concept 1..* MS
 * compose.include.concept.code 1..1 MS
 * compose.include.concept.display MS
+* compose.include.concept.designation 0..1 MS
+* compose.include.concept.designation.language = #fr-FR
+* compose.include.concept.designation.use 1..1 MS
+* compose.include.concept.designation.use = http://snomed.info/sct#900000000000013009
+* compose.include.concept.designation.value 1..1 MS
 * compose.include.concept.extension contains
     LBEJDateDebutValiditeExtension named dateDebutValidite 1..1 MS and
     LBEJDateFinValiditeExtension named dateFinValidite 0..1 MS
