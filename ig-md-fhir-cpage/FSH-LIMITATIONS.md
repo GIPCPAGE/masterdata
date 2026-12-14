@@ -17,9 +17,10 @@ utilisé abondamment dans l'IG Socle Commun (`ig-md-fhir-common`) — 39 occurre
 au total, réparties sur 10 fichiers d'extension, dont `TiersBankAccountExtension.fsh`,
 `FournisseurAttributsExtension.fsh` et `FournisseurComptabiliteExtension.fsh`.
 
-**Aucune extension de cet IG CPage ne l'utilise**, alors que beaucoup de champs
-documentent une longueur fixe uniquement dans leur `^short` (ex. `CBARCH — 5 chars`,
-`TBICCH — 1 char` dans `CPageEntiteJuridiqueExtensions.fsh`). Cette longueur documentée
+**Seul le compte bancaire du receveur de l'entité juridique l'utilise**
+(`extension[receveur].extension[compte]`, dans `CPageEntiteJuridiqueExtensions.fsh`) ;
+beaucoup d'autres champs documentent une longueur fixe uniquement dans leur `^short`
+(ex. `CNAVCH — 10 chars`, `CNRACH — 6 chars` dans le même fichier). Cette longueur documentée
 n'est donc **pas** actuellement appliquée comme contrainte de validation FHIR sur ces
 champs CPage — seul le commentaire humain la porte. Ajouter `^maxLength` sur ces
 éléments serait cohérent avec la convention déjà en place dans l'IG commun, mais cela

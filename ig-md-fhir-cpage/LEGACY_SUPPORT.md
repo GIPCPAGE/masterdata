@@ -190,8 +190,7 @@ disponible pour ces deux tables ; aucun trigger équivalent n'apparaît sur
 Avant les champs CPage, `EntiteJuridiqueProfile` (IG commun) définit déjà
 l'essentiel du profil générique : identifiants (UUID interne, code CPage
 établissement, SIRET, FINESS, FINESS siège, TVA), nom/alias, adresse, télécoms,
-extensions génériques (statut juridique, code APE, CPCM, catégorie PMSI, CEDEX,
-DOM/TOM, numéros émetteur, arrondissement), un rattachement `partOf` vers un GHT
+extension générique (code APE), un rattachement `partOf` vers un GHT
 (`GHTProfile`), et — depuis la mise en conformité FR Core la plus récente — une
 extension `extension[membres]` (`fr-core-organization-member`) qui liste les
 Centres de Responsabilité directement rattachés à cette entité juridique. Cette
@@ -211,13 +210,10 @@ Les champs qui suivent sont les seuls ajoutés par le profil CPage lui-même.
 | `AD1RCH`/`AD2RCH`/`AD3RCH` | `extension[adresse].valueAddress.line[0..2]` |
 | `BUDRCH` | `extension[adresse].valueAddress.city` |
 | `COP_NCPOPO2` | `extension[adresse].valueAddress.postalCode` |
-| `CBARCH` (5 car.) | `extension[rib].extension[codeBanque]` |
-| `CGURCH` (5 car.) | `extension[rib].extension[codeGuichet]` |
-| `CCBRCH` (11 car.) | `extension[rib].extension[numCompte]` |
-| `CCIRCH` (2 car.) | `extension[rib].extension[cleRib]` |
-| `CCPRCH` (15 car.) | `extension[rib].extension[centreCcp]` |
-| `CBICCH` (11 car.) | `extension[bicIban].extension[bic]` |
-| `CIBACH` (34 car.) | `extension[bicIban].extension[iban]` |
+| `CIBACH` (34 car.) | `extension[compte].extension[iban]` |
+| `CBICCH` (11 car.) | `extension[compte].extension[bic]` |
+| `CCPRCH` (15 car.) | `extension[compte].extension[domiciliation]` |
+| `CBARCH`, `CGURCH`, `CCBRCH`, `CCIRCH` | non publiés : RIB découpé calculé par le référentiel CPage à partir de l'IBAN (décision RS-04) |
 | `POSCCH` (6 car.) | `extension[posteComptable]` |
 | `TELRCH` (20 car.) | `extension[telephone]` |
 | `TELCCH` (20 car.) | `extension[telephoneCompl]` |
@@ -228,35 +224,63 @@ Les champs qui suivent sont les seuls ajoutés par le profil CPage lui-même.
 |---|---|
 | `CACTCH` (7 car.) | `extension[accidentTravail]` |
 | `CRECCH` (6 car.) | `extension[retraiteComplementaire]` |
-| `CNAVCH` (10 car.) | `extension[cnavts]` |
-| `IRCACH` (13 car.) | `extension[ircantec]` |
+| `CNAVCH` / `IRCACH` / `URNOCH` / `URCOCH` / `URLICH` | portée CORE, déplacés dans l'IG commun : `ej-organismes-patronaux` → `extension[organismesPatronauxCommuns]` (`cnavts`, `ircantec`, `urssaf.numero|code|libelle`) |
 | `CAMACH` (12 car.) | `extension[camarca]` |
 | `CNRACH` (6 car.) | `extension[cnracl]` |
-| `URNOCH` (15 car.) | `extension[urssaf].extension[numero]` |
-| `URCOCH` (4 car.) | `extension[urssaf].extension[code]` |
-| `URLICH` (15 car.) | `extension[urssaf].extension[libelle]` |
 
 ### Paramètres de TVA — `CPageEJParametresTvaExtension`
 
 | Colonne `STR.CHO` | Sous-élément |
 |---|---|
-| `TVARCH` | `extension[tauxRecuperableEnCours]` |
-| `TVASCH` | `extension[tauxRecuperableSuivant]` |
+| `TVARCH` / `TVASCH` | non publiés : taux de TVA récupérable gérés par CPage, hors Master Data |
 | `LTVACH` (1 car.) | `extension[exploitationLettre]` |
 | `CTVACH` (10 car.) | `extension[exploitationCompte]` |
 | `LTVICH` (1 car.) | `extension[investissementLettre]` |
 | `CTVICH` (10 car.) | `extension[investissementCompte]` |
 
+### Codes ASAP — `CPageEJAsapExtension`
+
+| Colonne `STR.CHO` | Sous-élément de `extension[asap]` |
+|---|---|
+| `CATGCH` | `extension[categorieCh]` (`tiers-category-vs`) |
+| `NATJCH` | `extension[natureJuridiqueCh]` (`tiers-legal-nature-vs`) |
+| `CATTCH` | `extension[categorieTg]` (`tiers-category-vs`) |
+| `NATTCH` | `extension[natureJuridiqueTg]` (`tiers-legal-nature-vs`) |
+
+### Statut juridique, CPCM, catégorie PMSI, CEDEX, DOM/TOM, numéros émetteur
+
+Extensions de portée CPAGE, déplacées de l'IG commun (`ej-*`) vers cet IG (`cpage-ej-*`).
+
+| Colonne `STR.CHO` | Extension CPage |
+|---|---|
+| `STATCH` | `CPageEJStatutJuridiqueExtension` → `extension[statutJuridique]` : `valueCodeableConcept` lié (required) à la TRE_R72 ; `LIBJCH` se déduit du code, non publié |
+| `CPCMCH` (13 car.) | `CPageEJCodeCpcmExtension` → `extension[codeCpcm]` |
+| `CAPMCH` | `CPageEJCategoriePmsiExtension` → `extension[categoriePmsi]` (10/20/21/22/30/40) |
+| `COCECH` (5 chiffres) | `CPageEJCodeCedexExtension` → `address.extension[codeCedex]` (invariant `cpage-ej-code-cedex-5-chiffres`) |
+| `CDOMCH` | `CPageEJLocalisationDomTomExtension` → `extension[localisationDomTom]` (970 à 974, 1..1) |
+| `NNETCH` / `NNECCH` | `CPageEJNumerosEmetteurExtension` → `extension[numerosEmetteur]` (`emetteurEH` / `emetteurCommun`) |
+
+### Horaires, numéro de lot, code canton, code région
+
+Extensions simples de portée CPAGE (`string`, 0..1, `maxLength`).
+
+| Colonne `STR.CHO` | Extension CPage |
+|---|---|
+| `HORECH` (50 car.) | `CPageEJHorairesExtension` → `extension[horaires]` |
+| `NOLOCH` (1 car.) | `CPageEJNumeroLotExtension` → `extension[numeroLot]` |
+| `COCACH` (2 car.) | `CPageEJCodeCantonExtension` → `extension[codeCanton]` (code canton INSEE) |
+| `CREGCH` (2 car.) | `CPageEJCodeRegionExtension` → `extension[codeRegion]` |
+
 ### Indicateurs divers
 
 | Colonne `STR.CHO` | Extension CPage |
 |---|---|
-| `TBICCH` (1 car.) | `CPageEJIndicateurBicExtension` → `extension[indicateurBic]` |
+| `TBICCH` (1 car.) | non publié : fixé à `V` par le référentiel CPage |
 | `CM22CH` (O/N) | `CPageEJComptabiliteM22Extension` → `extension[comptabiliteM22]` (`boolean`) |
 | `ITPGCH` (6 car.) | `CPageEJIdentifiantTpgExtension` → `extension[identifiantTpg]` |
 
-`CATGCH`/`NATJCH` sont cités dans l'en-tête du profil CPage mais renvoient au
-modèle FR Core générique (nature/catégorie juridique), pas à une extension CPage.
+Les codes ASAP `CATGCH`/`NATJCH`/`CATTCH`/`NATTCH` sont portés par
+`CPageEJAsapExtension` (voir ci-dessus).
 
 ---
 

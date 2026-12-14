@@ -2,26 +2,9 @@
 // Extensions : Entité Juridique (Common IG)
 // =============================================
 // Extensions génériques applicables à toute entité juridique hospitalière.
-// Champs spécifiques CPage (receveur, URSSAF, TVA...) → ig-md-fhir-cpage.
+// Champs spécifiques CPage (receveur, TVA, statut juridique, CPCM, catégorie PMSI, CEDEX, localisation DOM/TOM,
+// numéros émetteur...) → ig-md-fhir-cpage (cpage-ej-*).
 // Source Oracle : STR.CHO
-
-// ── Statut juridique (STATCH / LIBJCH) ───────────────────────────────────────
-
-Extension: EJStatutJuridiqueExtension
-Id: ej-statut-juridique
-Title: "Statut juridique de l'entité"
-Description: "Code et libellé du statut juridique de l'établissement (STATCH / LIBJCH)."
-Context: Organization
-
-* extension contains
-    code    0..1 MS and
-    libelle 0..1 MS
-
-* extension[code].value[x] only string
-* extension[code] ^short = "Code statut juridique (STATCH — 6 chars)"
-
-* extension[libelle].value[x] only string
-* extension[libelle] ^short = "Libellé du statut juridique (LIBJCH — 30 chars)"
 
 // ── Code APE / NAF (CAPECH) ───────────────────────────────────────────────────
 
@@ -34,135 +17,42 @@ Context: Organization
 * value[x] only string
 * valueString ^short = "Code APE (CAPECH)"
 
-// ── Numéro CPCM (CPCMCH) ─────────────────────────────────────────────────────
+// ── Organismes sociaux de portée CORE (CNAVCH / IRCACH / URNOCH / URCOCH / URLICH) ────────────────────────────────
 
-Extension: EJCodeCpcmExtension
-Id: ej-code-cpcm
-Title: "Numéro CPCM"
-Description: "Numéro CPCM de l'établissement (CPCMCH — 13 chars)."
-Context: Organization
-
-* value[x] only string
-* valueString ^short = "Numéro CPCM (CPCMCH)"
-
-// ── Catégorie PMSI (CAPMCH) ───────────────────────────────────────────────────
-
-Extension: EJCategoriePmsiExtension
-Id: ej-categorie-pmsi
-Title: "Catégorie PMSI"
+Extension: EJOrganismesPatronauxExtension
+Id: ej-organismes-patronaux
+Title: "Organismes sociaux (CNAVTS, IRCANTEC, URSSAF)"
 Description: """
-Catégorie d'établissement PMSI (CAPMCH — 2 chars).
-Valeurs autorisées : 10 | 20 | 21 | 22 | 30 | 40.
+Numéros d'identification auprès des organismes sociaux de portée CORE : section CNAVTS (CNAVCH), IRCANTEC (IRCACH) et
+URSSAF (numéro URNOCH, code URCOCH, libellé URLICH). Les autres organismes (accident du travail, retraite
+complémentaire, CNRACL, CAMARCA) sont de portée CPAGE (IG CPage, `cpage-ej-organismes-patronaux`).
 """
-Context: Organization
-
-* value[x] only code
-* valueCode from EJCategoriePmsiVS (required)
-* valueCode ^short = "Catégorie PMSI (CAPMCH)"
-
-ValueSet: EJCategoriePmsiVS
-Id: ej-categorie-pmsi-vs
-Title: "Catégorie PMSI"
-Description: "Catégories d'établissement PMSI (CAPMCH)."
-* ^experimental = false
-* ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
-* EJCategoriePmsiCS#10 "MCO public"
-* EJCategoriePmsiCS#20 "Psychiatrie publique"
-* EJCategoriePmsiCS#21 "Psychiatrie privée"
-* EJCategoriePmsiCS#22 "MCO privé"
-* EJCategoriePmsiCS#30 "SSR public"
-* EJCategoriePmsiCS#40 "SSR privé"
-
-CodeSystem: EJCategoriePmsiCS
-Id: ej-categorie-pmsi-cs
-Title: "Catégorie PMSI"
-Description: "Catégories d'établissement PMSI (CAPMCH) : MCO public, Psychiatrie publique, Psychiatrie privée, MCO privé, SSR public, SSR privé."
-* ^experimental = false
-* ^caseSensitive = true
-* ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-* #10 "MCO public"
-* #20 "Psychiatrie publique"
-* #21 "Psychiatrie privée"
-* #22 "MCO privé"
-* #30 "SSR public"
-* #40 "SSR privé"
-
-// ── Code CEDEX (COCECH) ───────────────────────────────────────────────────────
-
-Extension: EJCodeCedexExtension
-Id: ej-code-cedex
-Title: "Code CEDEX"
-Description: "Code CEDEX de l'adresse du siège (COCECH — 5 chars)."
-Context: Organization
-
-* value[x] only string
-* valueString ^short = "Code CEDEX (COCECH)"
-
-// ── Localisation DOM/TOM (CDOMCH) ─────────────────────────────────────────────
-
-Extension: EJLocalisationDomTomExtension
-Id: ej-localisation-dom-tom
-Title: "Localisation DOM/TOM"
-Description: """
-Localisation de l'établissement dans les Départements et Régions d'Outre-Mer (CDOMCH).
-Valeurs : 970 (Métropole) | 971 (Guadeloupe) | 972 (Martinique) | 973 (Guyane) | 974 (Réunion).
-"""
-Context: Organization
-
-* value[x] only code
-* valueCode from EJLocalisationDomTomVS (required)
-* valueCode ^short = "Code localisation DOM/TOM (CDOMCH)"
-
-ValueSet: EJLocalisationDomTomVS
-Id: ej-localisation-dom-tom-vs
-Title: "Localisation DOM/TOM"
-Description: "Localisation de l'établissement en métropole ou dans un département/région d'outre-mer (CDOMCH) : Métropole, Guadeloupe, Martinique, Guyane ou La Réunion."
-* ^experimental = false
-* ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
-* EJLocalisationDomTomCS#970 "Métropole"
-* EJLocalisationDomTomCS#971 "Guadeloupe"
-* EJLocalisationDomTomCS#972 "Martinique"
-* EJLocalisationDomTomCS#973 "Guyane"
-* EJLocalisationDomTomCS#974 "La Réunion"
-
-CodeSystem: EJLocalisationDomTomCS
-Id: ej-localisation-dom-tom-cs
-Title: "Localisation DOM/TOM"
-Description: "Code de localisation de l'établissement en métropole ou dans un département/région d'outre-mer (CDOMCH) : 970=Métropole, 971=Guadeloupe, 972=Martinique, 973=Guyane, 974=La Réunion."
-* ^experimental = false
-* ^caseSensitive = true
-* ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-* #970 "Métropole"
-* #971 "Guadeloupe"
-* #972 "Martinique"
-* #973 "Guyane"
-* #974 "La Réunion"
-
-// ── Numéros émetteur (NNETCH / NNECCH) ────────────────────────────────────────
-
-Extension: EJNumerosEmetteurExtension
-Id: ej-numeros-emetteur
-Title: "Numéros émetteur EH"
-Description: "Numéros émetteur de l'établissement hospitalier (NNETCH / NNECCH)."
 Context: Organization
 
 * extension contains
-    emetteurEH      0..1 MS and
-    emetteurCommun  0..1 MS
+    cnavts   0..1 MS and
+    ircantec 0..1 MS and
+    urssaf   0..1 MS
 
-* extension[emetteurEH].value[x] only string
-* extension[emetteurEH] ^short = "Numéro émetteur de l'EH (NNETCH — 6 chars)"
+* extension[cnavts].value[x] only string
+* extension[cnavts].valueString ^maxLength = 10
+* extension[cnavts] ^short = "N° section CNAVTS (CNAVCH — 10 chars)"
 
-* extension[emetteurCommun].value[x] only integer
-* extension[emetteurCommun] ^short = "Numéro émetteur commun à tous les EH (NNECCH)"
+* extension[ircantec].value[x] only string
+* extension[ircantec].valueString ^maxLength = 13
+* extension[ircantec] ^short = "N° IRCANTEC (IRCACH — 13 chars)"
 
-// ── Indicateur arrondissement (ARROCH) ────────────────────────────────────────
-
-Extension: EJIndicateurArrondissementExtension
-Id: ej-indicateur-arrondissement
-Title: "Indicateur arrondissement"
-Description: "Indique si l'établissement est dans un arrondissement (ARROCH : O=Oui / N=Non)."
-Context: Organization
-
-* value[x] only boolean
-* valueBoolean ^short = "Arrondissement (ARROCH : O→true / N→false)"
+* extension[urssaf].extension contains
+    numero  0..1 MS and
+    code    0..1 MS and
+    libelle 0..1 MS
+* extension[urssaf].extension[numero].value[x] only string
+* extension[urssaf].extension[numero].valueString ^maxLength = 15
+* extension[urssaf].extension[numero] ^short = "N° URSSAF (URNOCH — 15 chars)"
+* extension[urssaf].extension[code].value[x] only string
+* extension[urssaf].extension[code].valueString ^maxLength = 4
+* extension[urssaf].extension[code] ^short = "Code URSSAF (URCOCH — 4 chars)"
+* extension[urssaf].extension[libelle].value[x] only string
+* extension[urssaf].extension[libelle].valueString ^maxLength = 15
+* extension[urssaf].extension[libelle] ^short = "Libellé URSSAF (URLICH — 15 chars)"
+* extension[urssaf] ^short = "URSSAF (numéro / code / libellé)"

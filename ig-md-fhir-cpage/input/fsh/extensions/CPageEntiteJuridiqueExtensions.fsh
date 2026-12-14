@@ -1,7 +1,9 @@
 // =============================================
 // Extensions CPage : Entité Juridique (STR.CHO)
 // =============================================
-// Extensions spécifiques CPage pour le profil CPageEntiteJuridiqueProfile.
+// Extensions spécifiques CPage pour le profil CPageEntiteJuridiqueProfile : receveur, organismes patronaux, TVA, ASAP,
+// M22, TPG, et les extensions de portée CPAGE auparavant dans l'IG commun (statut juridique, CPCM, catégorie PMSI,
+// code CEDEX de l'adresse, localisation DOM/TOM, numéros émetteur).
 
 // ── Receveur comptable ────────────────────────────────────────────────────────
 // Bloc complet du receveur comptable de l'établissement.
@@ -11,62 +13,58 @@ Id: cpage-ej-receveur
 Title: "Receveur comptable de l'établissement"
 Description: """
 Informations du receveur comptable de l'établissement hospitalier (table STR.CHO).
-Contient les coordonnées postales, le RIB/IBAN et les contacts du receveur.
+Contient les coordonnées postales, le compte bancaire (IBAN en un seul champ, BIC, domiciliation) et les contacts du
+receveur. Le RIB découpé (code banque, code guichet, numéro de compte, clé RIB) n'est pas publié : le référentiel CPage
+le calcule à partir de l'IBAN à la redescente, et fixe l'indicateur de traitement du BIC (TBICCH).
 """
 Context: Organization
 
 * extension contains
-    raisonSociale  0..1 MS and
-    adresse        0..1 MS and
-    rib            0..1 MS and
-    bicIban        0..1 MS and
+    raisonSociale  1..1 MS and
+    adresse        1..1 MS and
+    compte         1..1 MS and
     posteComptable 0..1 MS and
     telephone      0..1 MS and
     telephoneCompl 0..1 MS
 
 // Raison sociale (RAISCH)
 * extension[raisonSociale].value[x] only string
+* extension[raisonSociale].valueString 1..1
 * extension[raisonSociale] ^short = "Raison sociale du receveur (RAISCH — 40 chars)"
 
-// Adresse (AD1RCH/AD2RCH/AD3RCH/BUDRCH/COP_NCPOPO2)
+// Adresse (AD1RCH/AD2RCH/AD3RCH/BUDRCH/COP_NCPOPO2) ; la commune référencée se porte par le code INSEE (BUDRCH s'en déduit)
 * extension[adresse].value[x] only Address
+* extension[adresse].valueAddress 1..1
 * extension[adresse].valueAddress.line 0..3
 * extension[adresse].valueAddress.line ^short = "Lignes adresse (AD1RCH/AD2RCH/AD3RCH)"
-* extension[adresse].valueAddress.city 0..1
+* extension[adresse].valueAddress.city 1..1
 * extension[adresse].valueAddress.city ^short = "Ville (BUDRCH)"
-* extension[adresse].valueAddress.postalCode 0..1
+* extension[adresse].valueAddress.postalCode 1..1
 * extension[adresse].valueAddress.postalCode ^short = "Code postal (COP_NCPOPO2)"
 * extension[adresse].valueAddress.country = "FR"
+* extension[adresse].valueAddress.extension contains https://hl7.fr/ig/fhir/core/StructureDefinition/fr-core-address-insee-code named inseeCode 1..1 MS
+* extension[adresse].valueAddress.extension[inseeCode] ^short = "Commune du receveur (code INSEE, extension FR Core fr-core-address-insee-code)"
 * extension[adresse] ^short = "Adresse postale du receveur"
 
-// RIB (CBARCH/CGURCH/CCBRCH/CCIRCH/CCPRCH)
-* extension[rib].extension contains
-    codeBanque  0..1 MS and
-    codeGuichet 0..1 MS and
-    numCompte   0..1 MS and
-    cleRib      0..1 MS and
-    centreCcp   0..1 MS
-* extension[rib].extension[codeBanque].value[x] only string
-* extension[rib].extension[codeBanque] ^short = "Code banque (CBARCH — 5 chars)"
-* extension[rib].extension[codeGuichet].value[x] only string
-* extension[rib].extension[codeGuichet] ^short = "Code guichet (CGURCH — 5 chars)"
-* extension[rib].extension[numCompte].value[x] only string
-* extension[rib].extension[numCompte] ^short = "Numéro de compte (CCBRCH — 11 chars)"
-* extension[rib].extension[cleRib].value[x] only string
-* extension[rib].extension[cleRib] ^short = "Clé RIB (CCIRCH — 2 chars)"
-* extension[rib].extension[centreCcp].value[x] only string
-* extension[rib].extension[centreCcp] ^short = "Centre CCP (CCPRCH — 15 chars)"
-* extension[rib] ^short = "Coordonnées bancaires RIB du receveur"
-
-// BIC/IBAN (CBICCH/CIBACH)
-* extension[bicIban].extension contains
-    bic  0..1 MS and
-    iban 0..1 MS
-* extension[bicIban].extension[bic].value[x] only string
-* extension[bicIban].extension[bic] ^short = "Code BIC (CBICCH — 11 chars)"
-* extension[bicIban].extension[iban].value[x] only string
-* extension[bicIban].extension[iban] ^short = "Code IBAN (CIBACH — 34 chars)"
-* extension[bicIban] ^short = "BIC / IBAN du receveur"
+// Compte bancaire (CIBACH/CBICCH/CCPRCH) : IBAN en un seul champ, donnée sensible (jamais en clair dans les journaux).
+// Le RIB découpé (CBARCH/CGURCH/CCBRCH/CCIRCH) et TBICCH ne sont pas publiés : calculés par le référentiel CPage.
+* extension[compte].extension contains
+    iban          1..1 MS and
+    bic           0..1 MS and
+    domiciliation 1..1 MS
+* extension[compte].extension[iban].value[x] only string
+* extension[compte].extension[iban].valueString 1..1
+* extension[compte].extension[iban].valueString ^maxLength = 34
+* extension[compte].extension[iban] ^short = "IBAN du receveur (CIBACH — 34 chars, IBAN français exigé)"
+* extension[compte].extension[bic].value[x] only string
+* extension[compte].extension[bic].valueString 1..1
+* extension[compte].extension[bic].valueString ^maxLength = 11
+* extension[compte].extension[bic] ^short = "Code BIC du receveur (CBICCH — 8 ou 11 chars)"
+* extension[compte].extension[domiciliation].value[x] only string
+* extension[compte].extension[domiciliation].valueString 1..1
+* extension[compte].extension[domiciliation].valueString ^maxLength = 15
+* extension[compte].extension[domiciliation] ^short = "Domiciliation du compte (CCPRCH — 15 chars)"
+* extension[compte] ^short = "Compte bancaire du receveur (IBAN, BIC, domiciliation)"
 
 // Poste comptable (POSCCH)
 * extension[posteComptable].value[x] only string
@@ -85,19 +83,17 @@ Extension: CPageEJOrganismesPatronauxExtension
 Id: cpage-ej-organismes-patronaux
 Title: "Numéros d'organismes patronaux"
 Description: """
-Numéros d'identification auprès des organismes sociaux et patronaux
-(table STR.CHO — CACTCH, CRECCH, CNAVCH, IRCACH, CAMACH, CNRACH, URNOCH/URCOCH/URLICH).
+Numéros d'identification auprès des organismes sociaux et patronaux de portée CPAGE
+(table STR.CHO — CACTCH, CRECCH, CAMACH, CNRACH). Les organismes de portée CORE (CNAVTS, IRCANTEC, URSSAF) sont portés
+par l'extension `ej-organismes-patronaux` de l'IG commun.
 """
 Context: Organization
 
 * extension contains
     accidentTravail       0..1 MS and
     retraiteComplementaire 0..1 MS and
-    cnavts                0..1 MS and
-    ircantec              0..1 MS and
     camarca               0..1 MS and
-    cnracl                0..1 MS and
-    urssaf                0..1 MS
+    cnracl                0..1 MS
 
 * extension[accidentTravail].value[x] only string
 * extension[accidentTravail] ^short = "N° caisse accident du travail (CACTCH — 7 chars)"
@@ -105,29 +101,11 @@ Context: Organization
 * extension[retraiteComplementaire].value[x] only string
 * extension[retraiteComplementaire] ^short = "N° retraite complémentaire (CRECCH — 6 chars)"
 
-* extension[cnavts].value[x] only string
-* extension[cnavts] ^short = "N° section CNAVTS (CNAVCH — 10 chars)"
-
-* extension[ircantec].value[x] only string
-* extension[ircantec] ^short = "N° IRCANTEC (IRCACH — 13 chars)"
-
 * extension[camarca].value[x] only string
 * extension[camarca] ^short = "N° CAMARCA (CAMACH — 12 chars)"
 
 * extension[cnracl].value[x] only string
 * extension[cnracl] ^short = "N° CNRACL (CNRACH — 6 chars)"
-
-* extension[urssaf].extension contains
-    numero  0..1 MS and
-    code    0..1 MS and
-    libelle 0..1 MS
-* extension[urssaf].extension[numero].value[x] only string
-* extension[urssaf].extension[numero] ^short = "N° URSSAF (URNOCH — 15 chars)"
-* extension[urssaf].extension[code].value[x] only string
-* extension[urssaf].extension[code] ^short = "Code URSSAF (URCOCH — 4 chars)"
-* extension[urssaf].extension[libelle].value[x] only string
-* extension[urssaf].extension[libelle] ^short = "Libellé URSSAF (URLICH — 15 chars)"
-* extension[urssaf] ^short = "URSSAF (numéro / code / libellé)"
 
 // ── Paramètres TVA ────────────────────────────────────────────────────────────
 
@@ -136,23 +114,16 @@ Id: cpage-ej-parametres-tva
 Title: "Paramètres de TVA"
 Description: """
 Paramètres de TVA de l'établissement (table STR.CHO).
-Taux récupérables exercice en cours et suivant, comptes budgétaires exploitation et investissement.
+Lettres et comptes budgétaires de TVA exploitation et investissement. Les taux de TVA récupérable (exercice en cours et
+suivant) restent gérés par le module CPage, hors Master Data.
 """
 Context: Organization
 
 * extension contains
-    tauxRecuperableEnCours  0..1 MS and
-    tauxRecuperableSuivant  0..1 MS and
     exploitationLettre      0..1 MS and
     exploitationCompte      0..1 MS and
     investissementLettre    0..1 MS and
     investissementCompte    0..1 MS
-
-* extension[tauxRecuperableEnCours].value[x] only decimal
-* extension[tauxRecuperableEnCours] ^short = "Taux TVA récupérable exercice en cours % (TVARCH)"
-
-* extension[tauxRecuperableSuivant].value[x] only decimal
-* extension[tauxRecuperableSuivant] ^short = "Taux TVA récupérable exercice suivant % (TVASCH)"
 
 * extension[exploitationLettre].value[x] only string
 * extension[exploitationLettre] ^short = "Lettre budgétaire TVA exploitation (LTVACH — 1 char)"
@@ -166,16 +137,40 @@ Context: Organization
 * extension[investissementCompte].value[x] only string
 * extension[investissementCompte] ^short = "Compte TVA investissement (CTVICH — 10 chars)"
 
-// ── Indicateur BIC (TBICCH) ───────────────────────────────────────────────────
+// ── Codes ASAP (CATGCH / NATJCH / CATTCH / NATTCH) ────────────────────────────
 
-Extension: CPageEJIndicateurBicExtension
-Id: cpage-ej-indicateur-bic
-Title: "Indicateur de traitement BIC"
-Description: "Indicateur de traitement du code BIC (TBICCH — 1 char)."
+Extension: CPageEJAsapExtension
+Id: cpage-ej-asap
+Title: "Codes ASAP de l'entité juridique"
+Description: """
+Catégorie et nature juridique de tiers utilisées par l'export ASAP (PES v2), pour le centre hospitalier (CATGCH, NATJCH)
+et pour la trésorerie (CATTCH, NATTCH). Les valeurs sont celles des nomenclatures de tiers du socle commun
+(`tiers-category-vs`, `tiers-legal-nature-vs`). Valeurs par défaut du Master Data : centre hospitalier 27 et 09,
+trésorerie 20 et 07.
+"""
 Context: Organization
 
-* value[x] only string
-* valueString ^short = "Indicateur BIC (TBICCH)"
+* extension contains
+    categorieCh        0..1 MS and
+    natureJuridiqueCh  0..1 MS and
+    categorieTg        0..1 MS and
+    natureJuridiqueTg  0..1 MS
+
+* extension[categorieCh].value[x] only CodeableConcept
+* extension[categorieCh].valueCodeableConcept from TiersCategoryVS (required)
+* extension[categorieCh] ^short = "Catégorie ASAP du centre hospitalier (CATGCH)"
+
+* extension[natureJuridiqueCh].value[x] only CodeableConcept
+* extension[natureJuridiqueCh].valueCodeableConcept from TiersLegalNatureVS (required)
+* extension[natureJuridiqueCh] ^short = "Nature juridique ASAP du centre hospitalier (NATJCH)"
+
+* extension[categorieTg].value[x] only CodeableConcept
+* extension[categorieTg].valueCodeableConcept from TiersCategoryVS (required)
+* extension[categorieTg] ^short = "Catégorie ASAP de la trésorerie (CATTCH)"
+
+* extension[natureJuridiqueTg].value[x] only CodeableConcept
+* extension[natureJuridiqueTg].valueCodeableConcept from TiersLegalNatureVS (required)
+* extension[natureJuridiqueTg] ^short = "Nature juridique ASAP de la trésorerie (NATTCH)"
 
 // ── Comptabilité M22 (CM22CH) ─────────────────────────────────────────────────
 
@@ -198,3 +193,144 @@ Context: Organization
 
 * value[x] only string
 * valueString ^short = "Identifiant TPG (ITPGCH)"
+
+// ── Statut juridique (STATCH) ─────────────────────────────────────────────────
+// Valeur codée de la nomenclature TRE_R72 (statut juridique FINESS, publiée par Master Data sous l'identité de la
+// terminologie de l'ANS) ; le libellé (LIBJCH) se déduit du code et n'est pas porté.
+
+Extension: CPageEJStatutJuridiqueExtension
+Id: cpage-ej-statut-juridique
+Title: "Statut juridique de l'entité"
+Description: "Statut juridique de l'établissement (STATCH), code de la nomenclature nationale TRE_R72 (code de 2 ou 3 caractères). Le libellé (LIBJCH) se déduit du code."
+Context: Organization
+
+* value[x] only CodeableConcept
+* valueCodeableConcept 1..1 MS
+* valueCodeableConcept from CPageEJStatutJuridiqueVS (required)
+* valueCodeableConcept ^short = "Statut juridique (STATCH), code TRE_R72"
+
+// ── Numéro CPCM (CPCMCH) ─────────────────────────────────────────────────────
+
+Extension: CPageEJCodeCpcmExtension
+Id: cpage-ej-code-cpcm
+Title: "Numéro CPCM"
+Description: "Numéro CPCM de l'établissement (CPCMCH — 13 chars)."
+Context: Organization
+
+* value[x] only string
+* valueString ^short = "Numéro CPCM (CPCMCH)"
+
+// ── Catégorie PMSI (CAPMCH) ───────────────────────────────────────────────────
+
+Extension: CPageEJCategoriePmsiExtension
+Id: cpage-ej-categorie-pmsi
+Title: "Catégorie PMSI"
+Description: """
+Catégorie d'établissement PMSI (CAPMCH — 2 chars).
+Valeurs autorisées : 10 | 20 | 21 | 22 | 30 | 40.
+"""
+Context: Organization
+
+* value[x] only code
+* valueCode from CPageEJCategoriePmsiVS (required)
+* valueCode ^short = "Catégorie PMSI (CAPMCH)"
+
+// ── Code CEDEX (COCECH) ───────────────────────────────────────────────────────
+// Ni FR Core 2.2.0 ni FHIR R4 (Address, extensions ISO 21090 ADXP) ne portent de code CEDEX : extension CPage sur
+// l'adresse. La mention CEDEX se déduit de la présence du code.
+
+Invariant: cpage-ej-code-cedex-5-chiffres
+Description: "Le code CEDEX comporte exactement 5 chiffres."
+Severity: #error
+Expression: "matches('^[0-9]{5}$')"
+
+Extension: CPageEJCodeCedexExtension
+Id: cpage-ej-code-cedex
+Title: "Code CEDEX"
+Description: "Code CEDEX de l'adresse (COCECH), exactement 5 chiffres (ex. 21033 pour « 21033 DIJON CEDEX »). Facultatif : la mention CEDEX de l'adresse se déduit de sa présence."
+Context: Address
+
+* value[x] only string
+* valueString 1..1 MS
+* valueString obeys cpage-ej-code-cedex-5-chiffres
+* valueString ^short = "Code CEDEX (COCECH — 5 chiffres)"
+* valueString ^maxLength = 5
+
+// ── Localisation DOM/TOM (CDOMCH) ─────────────────────────────────────────────
+
+Extension: CPageEJLocalisationDomTomExtension
+Id: cpage-ej-localisation-dom-tom
+Title: "Localisation DOM/TOM"
+Description: """
+Localisation de l'établissement dans les Départements et Régions d'Outre-Mer (CDOMCH).
+Valeurs : 970 (Métropole) | 971 (Guadeloupe) | 972 (Martinique) | 973 (Guyane) | 974 (Réunion).
+"""
+Context: Organization
+
+* value[x] only code
+* valueCode from CPageEJLocalisationDomTomVS (required)
+* valueCode ^short = "Code localisation DOM/TOM (CDOMCH)"
+
+// ── Numéros émetteur (NNETCH / NNECCH) ────────────────────────────────────────
+
+Extension: CPageEJNumerosEmetteurExtension
+Id: cpage-ej-numeros-emetteur
+Title: "Numéros émetteur EH"
+Description: "Numéros émetteur de l'établissement hospitalier (NNETCH / NNECCH)."
+Context: Organization
+
+* extension contains
+    emetteurEH      0..1 MS and
+    emetteurCommun  0..1 MS
+
+* extension[emetteurEH].value[x] only string
+* extension[emetteurEH] ^short = "Numéro émetteur de l'EH (NNETCH — 6 chars)"
+
+* extension[emetteurCommun].value[x] only integer
+* extension[emetteurCommun] ^short = "Numéro émetteur commun à tous les EH (NNECCH)"
+
+// ── Attributs simples de portée CPAGE (HORECH / NOLOCH / COCACH / CREGCH) ────────────────────────────────────
+
+Extension: CPageEJHorairesExtension
+Id: cpage-ej-horaires
+Title: "Horaires de l'établissement"
+Description: "Horaires d'ouverture de l'établissement (HORECH — 50 chars)."
+Context: Organization
+
+* value[x] only string
+* valueString 1..1 MS
+* valueString ^short = "Horaires de l'établissement (HORECH)"
+* valueString ^maxLength = 50
+
+Extension: CPageEJNumeroLotExtension
+Id: cpage-ej-numero-lot
+Title: "Numéro de lot"
+Description: "Numéro de lot de l'établissement (NOLOCH — 1 char)."
+Context: Organization
+
+* value[x] only string
+* valueString 1..1 MS
+* valueString ^short = "Numéro de lot (NOLOCH)"
+* valueString ^maxLength = 1
+
+Extension: CPageEJCodeCantonExtension
+Id: cpage-ej-code-canton
+Title: "Code canton INSEE"
+Description: "Code canton INSEE de l'établissement (COCACH — 2 chars)."
+Context: Organization
+
+* value[x] only string
+* valueString 1..1 MS
+* valueString ^short = "Code canton INSEE (COCACH)"
+* valueString ^maxLength = 2
+
+Extension: CPageEJCodeRegionExtension
+Id: cpage-ej-code-region
+Title: "Code région"
+Description: "Code région de l'établissement (CREGCH — 2 chars)."
+Context: Organization
+
+* value[x] only string
+* valueString 1..1 MS
+* valueString ^short = "Code région (CREGCH)"
+* valueString ^maxLength = 2

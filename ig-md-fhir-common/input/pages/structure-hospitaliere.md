@@ -150,7 +150,7 @@ consommateurs.
 
 | Entité | Extensions propres (hors paire période/validité) |
 |---|---|
-| Entité Juridique | Statut juridique, code APE/NAF, numéro CPCM, catégorie PMSI (10/20/21/22/30/40), code CEDEX, localisation DOM/TOM, numéros émetteur EH, indicateur arrondissement, Centres de Responsabilité membres (`member`) |
+| Entité Juridique | Code APE/NAF, organismes sociaux de portée CORE (CNAVTS, IRCANTEC, URSSAF), Centres de Responsabilité membres (`member`) |
 | Entité Géographique | Secteur sanitaire, code NAF, libellé de localisation, indicateur SAE, horaires d'ouverture, coefficients géographique et de transition T2A |
 | Pôle | Code de validité, UF et services membres (`member`) ; attributs locaux : date CME (extension commune), médecin coordonnateur |
 | Service | Sigle, type de service (Direction/Service), code de validité, UF membres (`member`) ; attributs locaux : disciplines d'équipement, chef adjoint, date CME, site internet |
@@ -161,6 +161,23 @@ consommateurs.
 | Chambre | Indicateur chambre individuelle, code de validité ; période de validité par l'extension commune aux entités physiques |
 | Lit | Type de lit (9 valeurs : standard, bébé, hospitalisation, isolement, pédiatrie, soins, urgences, chirurgie, rééducation), indicateur lit de séances, date d'indisponibilité, type d'autorisation |
 | Toutes (Organization et Location) | `StrHCodeInterneExtension` — code interne SIH source, générique |
+
+### Lettres budgétaires d'une entité juridique
+
+La nomenclature nationale des lettres budgétaires (instruction M21) est le CodeSystem `lettre-budgetaire-cs`. Chaque
+entité juridique retient parmi ces lettres celles que ses secteurs budgétaires, centres de responsabilité et unités
+fonctionnelles peuvent porter. Cette sélection est publiée en un `ValueSet` par entité juridique
+(`LettreBudgetaireEntiteJuridiqueProfile`) qui sélectionne des concepts du CodeSystem :
+
+| Élément | Porté par |
+|---|---|
+| Entité juridique propriétaire | extension `lbej-entite-juridique` du `ValueSet` |
+| Lettre | `compose.include.concept.code` |
+| Libellé | `compose.include.concept.display`, celui de la lettre nationale, jamais saisi |
+| Début et fin de validité de la lettre retenue | extensions `lbej-date-debut-validite` et `lbej-date-fin-validite` du concept |
+
+Une lettre retirée de la liste garde son historique et reçoit une date de fin. Les informations propres à
+l'implémentation CPage (code transmis au comptable public, SIRET, créancier SEPA...) sont ajoutées par l'IG CPage.
 
 ### L'opération `$hierarchy`
 
