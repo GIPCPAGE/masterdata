@@ -53,10 +53,16 @@ section du document de mapping détaillé.
 
 #### CPageEntiteJuridiqueProfile
 
-Ajoute, depuis `STR.CHO`, le receveur comptable (raison sociale, adresse, RIB,
-BIC/IBAN, poste comptable, téléphones), les numéros d'organismes patronaux
-(accident du travail, retraite complémentaire, CNAVTS, IRCANTEC, CAMARCA, CNRACL,
-URSSAF), les paramètres de TVA et trois indicateurs (M22, TPG, BIC). Le profil
+Ajoute, depuis `STR.CHO`, le receveur comptable (raison sociale, adresse, compte
+bancaire en IBAN seul avec BIC et domiciliation, poste comptable, téléphones), les
+numéros d'organismes patronaux de portée CPAGE (accident du travail, retraite
+complémentaire, CAMARCA, CNRACL ; CNAVTS, IRCANTEC et URSSAF sont dans l'IG commun), le statut juridique (code de la
+TRE_R72), le numéro CPCM, la catégorie PMSI, la localisation DOM/TOM, les numéros
+émetteur, le code CEDEX de l'adresse, les horaires, le numéro de lot, le code canton, le code région, les lettres et comptes budgétaires de
+TVA, les codes ASAP (catégorie et nature juridique du centre hospitalier et de la
+trésorerie) et deux indicateurs (M22, TPG). Le RIB découpé, l'indicateur BIC et les
+taux de TVA récupérable ne sont pas publiés : ils restent gérés par le référentiel
+CPage. Le profil
 parent `EntiteJuridiqueProfile` (IG commun) porte déjà, indépendamment de CPage, le
 rattachement à un GHT et la liste des Centres de Responsabilité membres — ce guide
 ne les redéfinit pas.
