@@ -115,6 +115,7 @@ Situations attendues pour `$publication-metadata` et `$publication-bundle` :
 | Valeur incohérente | 400 | `value` | Format d'identifiant invalide |
 | Accès refusé | 403 | `forbidden` | Le jeton de l'appelant n'autorise pas l'accès au lot demandé |
 | Lot non prêt | 409 | `conflict` | Le lot existe mais son statut n'est pas `READY` |
+| Lot non ouvert au module | 409 | `conflict` | Avec `codeModule` : le lot attend l'application d'un autre module, est déjà acquitté par ce module ou ne le concerne pas (voir [`$publication-list` en mode module](operations.html#op-publication-list-module)) |
 | Incohérence tenant | 422 | `business-rule` | Le `targetTenant` transmis à `$publication-bundle` ne correspond pas au lot réellement désigné |
 | Incohérence vue | 422 | `business-rule` | Le `publicationViewCode` transmis ne correspond pas au lot réellement désigné |
 | Erreur interne | 500 | `exception` | Erreur inattendue côté serveur |

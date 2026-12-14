@@ -21,6 +21,20 @@ Description: "Retourne les metadonnees d'un lot de publication identifie par pub
 * parameter[=].type = #string
 * parameter[=].documentation = "Identifiant technique du lot publie."
 
+* parameter[+].name = #tenantNumeroFiness
+* parameter[=].use = #in
+* parameter[=].min = 0
+* parameter[=].max = "1"
+* parameter[=].type = #string
+* parameter[=].documentation = "Numero FINESS de l'etablissement du module appelant. Obligatoire avec codeModule."
+
+* parameter[+].name = #codeModule
+* parameter[=].use = #in
+* parameter[=].min = 0
+* parameter[=].max = "1"
+* parameter[=].type = #string
+* parameter[=].documentation = "Code du module appelant. Si present, le serveur verifie que le lot est ouvert a ce module et repond 409 sinon."
+
 * parameter[+].name = #publicationBatchId
 * parameter[=].use = #out
 * parameter[=].min = 1

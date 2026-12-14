@@ -32,6 +32,16 @@ Exemples : `publication.ght21.organization.available`, `publication.ght21.transa
 
 Le dernier segment peut désigner le type de ressource principal du lot, ou le mot `transaction` lorsque le lot regroupe plusieurs types de ressources appliqués comme un tout cohérent (voir [Cas 4](#cas-4)). Ce qui compte n'est pas tel ou tel nom de segment mais la stabilité de la convention dans le temps : un consommateur construit ses abonnements sur cette structure, elle ne doit pas changer de forme d'un déploiement à l'autre.
 
+### Remise adressée à un module
+
+```text
+publication.<finess>.<codeModule>.transaction.available
+```
+
+Exemple : `publication.123456789.gef.transaction.available`.
+
+Quand un lot est remis par tranches aux modules d'un établissement (voir [Cas 7](#cas-7)), le serveur n'annonce pas le lot à tous : il notifie chaque module, sur son propre sujet, au moment où une tranche lui est ouverte. Un module ne s'abonne qu'au sujet de son établissement (numéro FINESS) et de son code.
+
 ---
 
 ## Structure du message
@@ -61,6 +71,8 @@ Le message reste minimal — juste assez pour router la notification et savoir q
 | `bundleType` | `transaction` ou `batch` — reflète le `bundleType` du lot |
 | `resourceTypes` | Les types de ressources distincts présents dans le lot, agrégés depuis les items (`PublicationBatchItem`) |
 | `occurredAt` | Horodatage de mise à disposition |
+
+Une notification adressée à un module porte en plus `codeModule` (le module destinataire) et `tranche` (la tranche du lot la plus haute qui lui est ouverte) ; son `targetTenant` est le numéro FINESS de l'établissement et son `scope` vaut `MODULE`, valeur propre à ce message, hors du CodeSystem `publication-scope` qui qualifie les lots. Son `occurredAt` est la date d'émission du message : le serveur renvoie la notification tant que la tranche n'est pas acquittée, avec une nouvelle date à chaque envoi.
 
 Ce format de message est une convention documentée par cet IG — il n'est adossé à aucun artefact FSH formel — mais son vocabulaire (`scope`, `bundleType`) reprend volontairement les codes exacts des terminologies de cet IG, pour qu'un consommateur n'ait pas à faire de correspondance entre deux jeux de valeurs.
 
@@ -204,3 +216,20 @@ Séquence :
 3. pour chacun, dans l'ordre reçu : `$publication-metadata` puis `$publication-bundle`, puis application locale.
 
 Ce cas ne génère aucun nouveau message NATS : il montre comment l'API FHIR comble, après coup, un manque que le canal de notification n'a pas comblé de lui-même.
+
+---
+
+## Cas 7 — Lot remis par tranches à deux modules {#cas-7}
+
+Le lot `PB-2026-000146` porte une catégorie de tiers et des tiers. Sur l'établissement de FINESS `123456789`, le module `ref` gère les catégories et le module `gef` les tiers. Un tiers référence sa catégorie : `gef` ne doit pas appliquer le lot avant que `ref` ait appliqué la catégorie.
+
+Le serveur place la catégorie en tranche 0 et les tiers en tranche 1.
+
+Séquence :
+
+1. à la publication, message sur `publication.123456789.ref.transaction.available` (`codeModule = ref`, `tranche = 0`) ; rien n'est envoyé à `gef` ;
+2. `ref` appelle `$publication-list` en mode module (voir [Opérations de publication — mode module](operations.html#op-publication-list-module)), applique la tranche 0 et l'acquitte ;
+3. à cet acquittement, le serveur ouvre la tranche 1 à `gef` : message sur `publication.123456789.gef.transaction.available` (`codeModule = gef`, `tranche = 1`) ;
+4. `gef` appelle `$publication-list`, applique la tranche 1 et l'acquitte.
+
+Tant que `ref` n'a pas acquitté, `$publication-list` appelée par `gef` ne rend rien pour ce lot et `$publication-metadata` lui répond `409`. Un acquittement porte sur une tranche. Un module qui reçoit de nouveau la notification d'une tranche qu'il a déjà appliquée l'acquitte de nouveau, sans la réappliquer.

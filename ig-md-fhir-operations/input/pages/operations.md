@@ -26,6 +26,8 @@ Content-Type: application/fhir+json
 | Nom | Cardinalité | Type | Rôle |
 |-----|:-----------:|------|------|
 | `publicationBatchId` | 1..1 | `string` | Identifiant technique du lot publié à interroger |
+| `tenantNumeroFiness` | 0..1 | `string` | Numéro FINESS de l'établissement du module appelant ; obligatoire avec `codeModule` |
+| `codeModule` | 0..1 | `string` | Code du module appelant : le serveur vérifie que le lot lui est ouvert |
 
 ### Paramètres de sortie
 
@@ -84,6 +86,7 @@ Réponse — lot `CLIENT`, `READY` :
 - Identifiant inconnu → `OperationOutcome` `404` (`issue.code = not-found`, voir [table des erreurs](api-publication-batch.html#gestion-des-erreurs)).
 - `targetTenant` n'apparaît en sortie que pour un lot `CLIENT` ; pour un lot `GLOBAL`, il est absent.
 - `resourceType` apparaît autant de fois qu'il y a de types de ressources distincts dans le lot — c'est un résumé, pas la liste des ressources elles-mêmes (celle-ci n'arrive qu'avec `$publication-bundle`).
+- Avec `codeModule` et `tenantNumeroFiness`, le serveur vérifie que le lot est ouvert à ce module : s'il attend l'application d'un autre module, s'il est déjà acquitté par ce module ou s'il ne le concerne pas, la réponse est un `409` (voir [`$publication-list` en mode module](#op-publication-list-module)). `codeModule` sans `tenantNumeroFiness` → erreur `400`.
 - `status = EXPIRED` est un cas normal : un lot déjà `READY` peut être retiré de la consultation par politique de rétention sans que son identifiant soit réattribué.
 
 ---
@@ -173,12 +176,16 @@ L'ordre des entrées du `Bundle` reflète le `sortOrder` des items du lot (voir 
 |-----|:-----------:|------|------|
 | `fromExclusiveBatchId` | 1..1 | `string` | Borne basse **exclusive** (format `PB-{id}`) : seuls les lots strictement postérieurs sont retournés |
 | `toInclusiveBatchId` | 0..1 | `string` | Borne haute **inclusive** (format `PB-{id}`) ; absente, l'intervalle reste ouvert vers le haut |
+| `fromExclusiveTranche` | 0..1 | `integer` | Avec `codeModule` : dernière tranche du lot `fromExclusiveBatchId` appliquée par le module ; absente, ce lot est tenu pour entièrement appliqué |
+| `tenantNumeroFiness` | 0..1 | `string` | Numéro FINESS de l'établissement du module appelant ; obligatoire avec `codeModule` |
+| `codeModule` | 0..1 | `string` | Code du module appelant : la réponse porte alors les tranches qui lui sont ouvertes (voir [mode module](#op-publication-list-module)) |
 
 ### Paramètre de sortie
 
 | Nom | Cardinalité | Type | Rôle |
 |-----|:-----------:|------|------|
-| `batchId` | 0..* | `string` | Un identifiant de lot par occurrence, trié par ordre croissant ; répété une fois par lot trouvé dans l'intervalle |
+| `batchId` | 0..* | `string` | Sans `codeModule` : un identifiant de lot par occurrence, trié par ordre croissant ; répété une fois par lot trouvé dans l'intervalle |
+| `batchTranche` | 0..* | parties `batchId` (`string`) et `tranche` (`integer`) | Avec `codeModule` : une tranche de lot ouverte au module par occurrence, dans l'ordre d'application |
 
 ### Exemple — un trou entre deux lots connus
 
@@ -222,12 +229,57 @@ Sans borne haute, l'appel devient un rattrapage ouvert (« tout ce qui est paru 
 
 Si l'intervalle ne contient aucun lot, la réponse est une ressource `Parameters` sans occurrence de `batchId`.
 
+### Mode module — tranches ouvertes à un module {#op-publication-list-module}
+
+Un lot peut porter des ressources gérées par des modules différents d'un même établissement, dont certaines dépendent d'autres. Le serveur découpe alors le lot en **tranches**, numérotées à partir de 0, et n'ouvre une tranche à un module qu'une fois acquittées, par les autres modules de l'établissement, les tranches dont elle dépend.
+
+Un module qui s'identifie (`codeModule` et `tenantNumeroFiness`) ne reçoit donc pas la liste des lots publiés, mais la liste des **tranches qui lui sont ouvertes** après son curseur : le dernier lot qu'il a appliqué (`fromExclusiveBatchId`) et la dernière tranche qu'il en a appliquée (`fromExclusiveTranche`).
+
+```json
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    { "name": "fromExclusiveBatchId", "valueString": "PB-2026-000140" },
+    { "name": "fromExclusiveTranche", "valueInteger": 0 },
+    { "name": "tenantNumeroFiness",   "valueString": "123456789" },
+    { "name": "codeModule",           "valueString": "gef" }
+  ]
+}
+```
+
+Réponse :
+
+```json
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "batchTranche",
+      "part": [
+        { "name": "batchId", "valueString": "PB-2026-000140" },
+        { "name": "tranche", "valueInteger": 1 }
+      ]
+    },
+    {
+      "name": "batchTranche",
+      "part": [
+        { "name": "batchId", "valueString": "PB-2026-000142" },
+        { "name": "tranche", "valueInteger": 0 }
+      ]
+    }
+  ]
+}
+```
+
+Le module applique ces tranches dans l'ordre reçu et acquitte chacune. La liste s'arrête à la première tranche qui attend l'application d'un autre module : ce qui la suit n'est pas rendu, même ouvert. Une réponse sans `batchTranche` signifie que rien n'est ouvert au module pour l'instant, pas qu'aucun lot plus récent n'existe. Un lot qui ne porte aucune ressource gérée par le module n'apparaît jamais dans sa liste.
+
 ### Comportement attendu
 
 - `fromExclusiveBatchId` absent → erreur `400`.
 - `toInclusiveBatchId` est optionnel ; son absence signifie « jusqu'à maintenant ».
 - Les résultats sont triés par identifiant de lot croissant.
-- Aucun filtrage par scope ou par tenant n'est appliqué à ce stade : `$publication-list` retourne tous les lots publiés dans l'intervalle, quel que soit leur destinataire. Le contrôle d'accès s'exerce ensuite, lot par lot, lors des appels ultérieurs à `$publication-metadata` / `$publication-bundle`.
+- Avec `codeModule`, `tenantNumeroFiness` est obligatoire (sinon erreur `400`) et la réponse ne porte que des `batchTranche`, dans l'ordre d'application.
+- Sans `codeModule`, aucun filtrage par scope ou par tenant n'est appliqué à ce stade : `$publication-list` retourne tous les lots publiés dans l'intervalle, quel que soit leur destinataire. Le contrôle d'accès s'exerce ensuite, lot par lot, lors des appels ultérieurs à `$publication-metadata` / `$publication-bundle`.
 - Comme les deux autres opérations, elle ne modifie aucune donnée (`affectsState = false`).
 
 ---
