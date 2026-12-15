@@ -28,7 +28,7 @@ publié sur <https://gipcpage.github.io/masterdata/>.
 - `input/fsh/extensions/` — 4 fichiers portant 13 définitions d'`Extension`
   (certains fichiers en regroupent plusieurs, un par table/module Oracle : voir
   [`STRUCTURE.md`](STRUCTURE.md)).
-- `input/fsh/codesystems/` et `input/fsh/valuesets/` — 2 terminologies CPage
+- `input/fsh/codesystems/` et `input/fsh/valuesets/` — 3 terminologies CPage
   (type et type de donnée des paramètres applicatifs).
 - `input/pages/` — pages narratives publiées (`index.md`, `downloads.md`).
 

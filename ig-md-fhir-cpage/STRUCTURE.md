@@ -19,8 +19,8 @@ ig-md-fhir-cpage/
     │   │   ├── CPageEntiteGeographiqueExtensions.fsh # 3 extensions (dates T2A, coefficients, TVA)
     │   │   ├── CPageUFExtensions.fsh                 # 3 extensions (modules MAL / ECO / PER)
     │   │   └── CPageSecteurBudgetaireExtensions.fsh  # 1 extension (code de l'établissement de rattachement)
-    │   ├── codesystems/                    # 2 fichiers (paramètres applicatifs)
-    │   ├── valuesets/                      # 2 fichiers, un par CodeSystem
+    │   ├── codesystems/                    # 3 fichiers (paramètres applicatifs, type de lit)
+    │   ├── valuesets/                      # 3 fichiers, un par CodeSystem
     │   ├── examples/                       # vide à ce jour — aucun exemple FSH publié
     │   └── aliases.fsh                     # alias FHIR/HL7 + alias legacy vers l'IG commun
     └── pages/                              # Pages narratives publiées

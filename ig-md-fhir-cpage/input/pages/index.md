@@ -99,6 +99,7 @@ successives. Voir la page dédiée
 |---|---|---|
 | `CPageParametresApplicatifTypeCodeSystem` | `A`/`S`/`U`/`C`/`D`/`P` | Type fonctionnel d'un paramètre applicatif (source : `TypeParametreEnum`, `master-data-api`) |
 | `CPageParametresApplicatifTypeDonneeCodeSystem` | `B`/`D`/`I`/`S`/`F`/`C` | Type de la valeur d'un paramètre applicatif (source : `TypeDonneeEnum`, `master-data-api`) |
+| `TypeLitCS` (`type-lit-cs`) | `A`/`B`/`C`/`H`/`I`/`P`/`R`/`S`/`U` | Type de lit (énumération du module patient CPage, colonne `PAT.LLI.CARALL`), liste propre à CPage publiée par `master-data-api` ; son ValueSet est `TypeLitVS` (`type-lit-vs`)
 
 Chaque CodeSystem est accompagné d'un ValueSet `required` du même nom.
 
