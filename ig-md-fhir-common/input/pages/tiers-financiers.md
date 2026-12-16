@@ -97,6 +97,26 @@ L'IBAN est la valeur maître : le RIB français s'en déduit.
 Ces identifiants ultramarins (Tahiti, RIDET, Wallis-et-Futuna, IREP) reflètent le fait que le SIH
 CPage couvre des établissements en dehors du régime SIRET/SIREN métropolitain classique.
 
+### Identifiants des ressources et des éléments
+
+L'`id` d'une ressource est son identifiant technique chez l'émetteur : il doit être unique pour le type de ressource,
+et c'est lui que désignent les références (`Organization/<id>`) et la lecture `GET Organization/<id>`. Le tiers, ses
+établissements secondaires et les structures hospitalières étant tous des `Organization`, le Master Data préfixe
+l'`id` par type. L'identifiant sur lequel une application rapproche est porté par `identifier`, sans préfixe.
+
+| Objet | `id` publié | Identifiant de rapprochement |
+|---|---|---|
+| Tiers (établissement principal) | `Organization.id` = `TIERS-<ID_MD>` | `identifier[etierId]` = `<ID_MD>` |
+| Établissement secondaire | `Organization.id` = `ETAB-<ID_MD>`, `partOf` = `Organization/TIERS-<ID_MD>` | `identifier[etablissementId]` = `<ID_MD>` |
+| Identifiant légal | `identifier.id` = `IDT-<ID_MD>` | — |
+| Adresse | `address.id`, `contact.address.id` = `ADR-<ID_MD>` | — |
+| Contact | `telecom.id` = `CTC-<ID_MD>` | — |
+| Compte bancaire | `id` de l'extension `bankAccount` = `CPT-<ID_MD>` | — |
+
+Une adresse, un contact ou un compte n'ont pas de champ `identifier` en FHIR : leur ID_MD est porté par l'`id` de
+l'élément, préfixé par type pour rester unique dans la ressource. Une application retire le préfixe pour retrouver
+l'ID_MD.
+
 ### Extensions
 
 | Extension | Contexte | Rôle |

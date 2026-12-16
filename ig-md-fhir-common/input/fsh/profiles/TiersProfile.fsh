@@ -16,6 +16,12 @@ Une Organization représente l'**établissement principal** du tiers : son SIRET
 
 * obeys tiers-siret-siren
 
+// Identifiant de la ressource : préfixé par type, il reste unique parmi toutes les Organization publiées (tiers,
+// établissements secondaires, structures hospitalières). C'est la cible des références (partOf, tiers-remplace) et de
+// GET Organization/{id}. L'ID_MD seul est porté par identifier[etierId], sur lequel les applications rapprochent.
+* id ^short = "Identifiant de la ressource : TIERS-<ID_MD>"
+* id ^definition = "Identifiant technique de la ressource publiée par le Master Data, de la forme TIERS-<ID_MD>. Unique parmi toutes les Organization publiées ; cible des références Organization/TIERS-<ID_MD>. Il identifie la ressource chez l'émetteur et ne sert pas au rapprochement : une application rapproche le tiers par identifier[etierId]."
+
 * identifier ^slicing.discriminator.type = #value
 * identifier ^slicing.discriminator.path = "system"
 * identifier ^slicing.rules = #open
@@ -43,8 +49,8 @@ Une Organization représente l'**établissement principal** du tiers : son SIRET
 * identifier[etierId].type = $v2-0203#RI "Resource identifier"
 * identifier[etierId].system = $id-etier (exactly)
 * identifier[etierId].value 1..1
-* identifier[etierId] ^short = "Identifiant interne du tiers"
-* identifier[etierId] ^definition = "Identifiant interne unique du tiers."
+* identifier[etierId] ^short = "ID_MD du tiers (identifiant Master Data)"
+* identifier[etierId] ^definition = "Identifiant attribué par le Master Data au tiers (ID_MD), sans préfixe. Stable pour la vie du tiers : c'est la clé sur laquelle les applications rapprochent le tiers publié de leur fiche."
 
 // TVA intracommunautaire
 * identifier[tva].type = $v2-0203#TAX "Tax ID number"
@@ -135,6 +141,8 @@ Une Organization représente l'**établissement principal** du tiers : son SIRET
 * address 1..1 MS
 * address ^short = "Adresse principale (ordre 1) de l'établissement principal"
 * address ^definition = "Adresse d'ordre 1 de l'établissement principal. Les autres adresses de l'établissement principal sont portées par contact.address."
+* address.id ^short = "ID_MD de l'adresse : ADR-<ID_MD>"
+* address.id ^definition = "Identifiant Master Data stable de l'adresse, préfixé par son type (ADR-<ID_MD>) pour rester unique dans la ressource. Même forme pour contact.address.id. Les identifiants légaux (identifier.id), les contacts (telecom.id) et les comptes bancaires (id de l'extension bankAccount) portent de même IDT-<ID_MD>, CTC-<ID_MD> et CPT-<ID_MD>."
 * insert TiersAdresse(address)
 
 // Contacts de l'adresse d'ordre 1 (téléphone, email, télécopie, télex, site internet)

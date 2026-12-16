@@ -16,6 +16,9 @@ L'IBAN est la valeur maître : le RIB français s'en déduit et n'est pas porté
 * ^context[0].type = #element
 * ^context[0].expression = "Organization"
 
+* id ^short = "ID_MD du compte : CPT-<ID_MD>"
+* id ^definition = "Identifiant Master Data stable du compte bancaire, préfixé par son type (CPT-<ID_MD>) pour rester unique dans la ressource."
+
 * extension contains
     titulaire 0..1 MS and
     iban 1..1 MS and
