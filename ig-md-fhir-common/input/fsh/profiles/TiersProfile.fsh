@@ -179,7 +179,7 @@ Une Organization représente l'**établissement principal** du tiers : son SIRET
 * contact[personnePhysique].name.given ^maxLength = 38
 * contact[personnePhysique].name.prefix 0..1 MS
 * contact[personnePhysique].name.prefix from TiersCivilityVS (required)
-* contact[personnePhysique].name.prefix ^short = "Civilité (M, MME, MLLE, METMME, MOUMME)"
+* contact[personnePhysique].name.prefix ^short = "Civilité (M, MME, MLLE)"
 * contact[personnePhysique].address 0..0
 * contact[personnePhysique].extension contains TiersBirthDate named birthDate 0..1 MS
 

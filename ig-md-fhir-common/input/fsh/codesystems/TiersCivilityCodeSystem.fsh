@@ -5,17 +5,15 @@
 CodeSystem: TiersCivilityCS
 Id: tiers-civility-cs
 Title: "Civilité"
-Description: "Codes de civilité selon la nomenclature. Utilisé pour les débiteurs de Catégorie de tiers = 01 (Personne physique)."
+Description: "Codes de civilité, alignés sur la table des civilités de la GEF (ECIVI). Utilisé pour les débiteurs de Catégorie de tiers = 01 (Personne physique)."
 * ^version = "1.0.0"
 * ^status = #active
 * ^experimental = false
 * ^caseSensitive = true
 * ^content = #complete
-* ^count = 5
+* ^count = 3
 * ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 
 * #M "Monsieur" "Monsieur"
 * #MME "Madame" "Madame"
 * #MLLE "Mademoiselle" "Mademoiselle"
-* #METMME "Monsieur et Madame" "Monsieur et Madame (couple)"
-* #MOUMME "Monsieur ou Madame" "Monsieur ou Madame (indéterminé)"
