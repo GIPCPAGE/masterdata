@@ -5,7 +5,7 @@
 ValueSet: TiersCivilityVS
 Id: tiers-civility-vs
 Title: "Civilité"
-Description: "ValueSet des codes de civilité (M, MME, MLLE, METMME, MOUMME)"
+Description: "ValueSet des codes de civilité (M, MME, MLLE)"
 * ^version = "1.0.0"
 * ^status = #active
 * ^experimental = false
