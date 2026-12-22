@@ -4,7 +4,7 @@ IG FHIR — Socle commun du Master Data CPage
 
 | | |
 |---|---|
-| **Version** | 0.1.0 |
+| **Version** | 1.0.0 |
 | **Statut** | Draft |
 | **FHIR** | 4.0.1 |
 | **Dépendance** | `hl7.fhir.fr.core` 2.2.0 |

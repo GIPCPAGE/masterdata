@@ -211,7 +211,7 @@ de leur cycle de vie.
   **TENANT** (propres à l'établissement propriétaire, sans golden record ni déduplication inter-
   établissements) ; le `GHTProfile` est la seule exception, à portée **GLOBAL** (visible par tous les
   tenants membres du groupement).
-- **Statut** : Draft, version 0.1.0.
+- **Statut** : Draft, version 1.0.0.
 
 ### Pour aller plus loin
 

@@ -3,7 +3,7 @@ Id: publication-scope
 Title: "Code System - Perimetre de diffusion des lots de publication"
 Description: "Definit le perimetre de diffusion d'un lot de publication MDM : GLOBAL pour les contenus partages (nomenclatures, referentiels), CLIENT pour les contenus tenant-specifiques (ressources metier contextualisees)."
 * ^url = "https://www.cpage.fr/ig/masterdata/operations/CodeSystem/publication-scope"
-* ^version = "0.1.0"
+* ^version = "1.0.0"
 * ^status = #active
 * ^experimental = false
 * ^publisher = "CPage"

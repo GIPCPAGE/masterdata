@@ -5,7 +5,7 @@ IG FHIR R4 spécifique à CPage pour le Master Data Management (MDM) hospitalier
 | | |
 |---|---|
 | **Id** | `ig.mdm.fhir.cpage` |
-| **Version** | 0.1.0 |
+| **Version** | 1.0.0 |
 | **Statut** | Draft |
 | **FHIR** | 4.0.1 |
 | **Juridiction** | France |

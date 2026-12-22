@@ -1,6 +1,6 @@
 # Guide d'implémentation FHIR — Opérations de publication MDM
 
-**Version** : 0.1.0 | **Date** : 30 mars 2026 | **Statut** : Draft
+**Version** : 1.0.0 | **Date** : 30 mars 2026 | **Statut** : Draft
 
 ## Pourquoi un IG dédié aux opérations
 

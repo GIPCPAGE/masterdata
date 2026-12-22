@@ -2,7 +2,7 @@ id: ig.mdm.fhir.common
 canonical: https://www.cpage.fr/ig/masterdata/common
 name: IGMdmFhirCommon
 status: draft
-version: 0.1.0
+version: 1.0.0
 date: 2026-02-11
 title: CPage MasterData - IG FHIR Générique
 publisher:

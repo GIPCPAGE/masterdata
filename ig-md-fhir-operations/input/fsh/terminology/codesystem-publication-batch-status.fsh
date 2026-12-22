@@ -3,7 +3,7 @@ Id: publication-batch-status
 Title: "Code System - Statut d'un lot de publication"
 Description: "Decrit le cycle de vie d'un lot de publication MDM, depuis sa creation jusqu'a sa disponibilite ou son echec."
 * ^url = "https://www.cpage.fr/ig/masterdata/operations/CodeSystem/publication-batch-status"
-* ^version = "0.1.0"
+* ^version = "1.0.0"
 * ^status = #active
 * ^experimental = false
 * ^publisher = "CPage"
