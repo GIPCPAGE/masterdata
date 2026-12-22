@@ -6,13 +6,15 @@
 // seul Bundle FHIR collection :
 //   GHT → EJ → EG → (SERVICE | POLE → CR → CA) → UF → CHAMBRE → LIT
 //
-// Disponible sur les 3 endpoints :
-//   GET /fhir/strh/Organization/$hierarchy          (Common IG)
-//   GET /fhir/cpage/strh/Organization/$hierarchy    (CPage IG)
-//   GET /fhir/frcore/strh/Organization/$hierarchy   (FR Core)
+// Disponible sur les 3 bases, n = version majeure de l'IG
+// (CapabilityStatement mdm-common-server) :
+//   GET /fhir/common/v{n}/Organization/$hierarchy   (IG common)
+//   GET /fhir/cpage/v{n}/Organization/$hierarchy    (IG CPage)
+//   GET /fhir/frcore/v{n}/Organization/$hierarchy   (FR Core)
+// Le Master Data la sert encore sous [base]/strh/Organization/$hierarchy.
 //
-// Opérations FHIR NATIVES utilisées sur les mêmes endpoints :
-//   GET /fhir/strh/Organization/_history            (FHIR R4 type-level history)
+// Opérations FHIR NATIVES utilisées sur les mêmes bases :
+//   GET [base]/Organization/_history                (FHIR R4 type-level history)
 //   param _since : FHIR standard instant (ex: 2024-01-15T10:00:00Z)
 // ============================================================================
 

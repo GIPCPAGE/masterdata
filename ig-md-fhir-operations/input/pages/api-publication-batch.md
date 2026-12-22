@@ -78,7 +78,7 @@ GET /fhir/async-jobs/12345
 
 ## Sécurité
 
-D'après le `CapabilityStatement`, toutes les opérations exigent un jeton **Bearer OAuth2 / OpenID Connect** valide (service `SMART-on-FHIR` déclaré dans `rest.security.service`) ; le CORS n'est pas activé côté serveur (`rest.security.cors = false`). Le `targetTenant` porté par un lot `CLIENT` est confronté aux droits associés au jeton de l'appelant : un consommateur ne doit en aucun cas pouvoir récupérer un lot `CLIENT` destiné à un tenant qui n'est pas le sien, même s'il en connaît l'identifiant.
+D'après le `CapabilityStatement`, toutes les opérations exigent un jeton **Bearer OAuth2 / OpenID Connect** valide (service `OAuth` déclaré dans `rest.security.service`) ; le CORS est pris en charge (`rest.security.cors = true`). Le `targetTenant` porté par un lot `CLIENT` est confronté aux droits associés au jeton de l'appelant : un consommateur ne doit en aucun cas pouvoir récupérer un lot `CLIENT` destiné à un tenant qui n'est pas le sien, même s'il en connaît l'identifiant.
 
 ## Rattrapage après une notification manquée {#rattrapage}
 

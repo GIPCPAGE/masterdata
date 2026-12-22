@@ -5,7 +5,7 @@ Cet IG regroupe uniquement les artefacts liés au contrat de publication/récup�
 - les trois `OperationDefinition` : `$publication-metadata`, `$publication-bundle`, `$publication-list` ;
 - les modèles logiques `PublicationBatch` et `PublicationBatchItem` ;
 - les terminologies `publication-scope`, `publication-batch-status` et `bundle-type-publication` (CodeSystems et ValueSets) ;
-- le `CapabilityStatement` du serveur de publication (`mdm-publication-server`) ;
+- le `CapabilityStatement` d'exigences de la base des opérations (`mdm-publication-server`) ;
 - des exemples `Parameters`/`Bundle` pour chacune des trois opérations.
 
 ---

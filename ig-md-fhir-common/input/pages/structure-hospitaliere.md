@@ -173,13 +173,18 @@ l'intégralité de la hiérarchie organisationnelle d'un établissement sous for
 GHT → EJ → EG → (Service | Pôle → CR → Centre d'Activité) → UF → Chambre → Lit
 ```
 
-Elle est exposée à l'identique sur les trois endpoints du Master Data — Common, CPage et FR Core —
+Elle est exposée à l'identique sur les trois bases du Master Data — IG common, IG CPage et FR Core —
 afin qu'un consommateur puisse obtenir la même hiérarchie exprimée dans le vocabulaire de profils
-qu'il préfère :
+qu'il préfère, `n` étant la version majeure de l'IG :
 
-- `GET /fhir/strh/Organization/$hierarchy`
-- `GET /fhir/cpage/strh/Organization/$hierarchy`
-- `GET /fhir/frcore/strh/Organization/$hierarchy`
+- `GET /fhir/common/v{n}/Organization/$hierarchy`
+- `GET /fhir/cpage/v{n}/Organization/$hierarchy`
+- `GET /fhir/frcore/v{n}/Organization/$hierarchy`
+
+Ce que chaque base doit servir est déclaré par le CapabilityStatement d'exigences de l'IG
+([`mdm-common-server`](CapabilityStatement-mdm-common-server.html)) ; le `GET [base]/metadata` de
+chaque base le cite par `instantiates`. Le Master Data sert encore la structure hospitalière sous
+`[base]/strh/Organization` (par exemple `GET /fhir/common/v1/strh/Organization/$hierarchy`).
 
 #### Paramètres
 

@@ -85,7 +85,7 @@ Couvert par cet IG :
 - les opérations [`$publication-metadata`](OperationDefinition-publication-metadata.html), [`$publication-bundle`](OperationDefinition-publication-bundle.html) et [`$publication-list`](OperationDefinition-publication-list.html) ;
 - les modèles logiques `PublicationBatch` et `PublicationBatchItem` ;
 - les terminologies `publication-scope`, `publication-batch-status` et `bundle-type-publication` ;
-- le `CapabilityStatement` du serveur de publication.
+- le `CapabilityStatement` d'exigences de la base des opérations : ce qu'une base conforme sert. Le `GET /fhir/metadata` de Master Data le cite par `instantiates`.
 
 Hors périmètre :
 
