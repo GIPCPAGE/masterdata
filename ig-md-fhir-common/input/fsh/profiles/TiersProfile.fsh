@@ -174,10 +174,10 @@ Une Organization représente l'**établissement principal** du tiers : son SIRET
 * contact[destinataire].address 0..0
 * contact[destinataire].telecom 0..0
 
-// Personne physique : civilité, prénom et nom dans contact.name, date de naissance en extension
+// Personne physique : civilité, prénom et nom dans contact.name, naissance (date, nom, lieu, commune, pays) en extensions
 * contact contains personnePhysique 0..1 MS
 * contact[personnePhysique] ^short = "Personne physique"
-* contact[personnePhysique] ^definition = "Identité du tiers personne physique (catégorie de tiers = 01) : civilité (name.prefix), prénom (name.given), nom (name.family) et date de naissance (extension birthDate)."
+* contact[personnePhysique] ^definition = "Identité du tiers personne physique (catégorie de tiers = 01) : civilité (name.prefix), prénom (name.given), nom (name.family), et naissance en extensions, toutes facultatives : date (birthDate), nom (birthName), lieu F ou E (birthPlace), commune pour une naissance en France (birthCommune), pays pour une naissance à l'étranger (birthCountry)."
 * contact[personnePhysique].purpose = TiersContactPurposeCS#personne-physique
 * contact[personnePhysique].name 1..1 MS
 * contact[personnePhysique].name.family 1..1 MS
@@ -190,6 +190,12 @@ Une Organization représente l'**établissement principal** du tiers : son SIRET
 * contact[personnePhysique].name.prefix ^short = "Civilité (M, MME, MLLE)"
 * contact[personnePhysique].address 0..0
 * contact[personnePhysique].extension contains TiersBirthDate named birthDate 0..1 MS
+* contact[personnePhysique].extension contains TiersBirthName named birthName 0..1 MS
+* contact[personnePhysique].extension contains TiersBirthPlace named birthPlace 0..1 MS
+* contact[personnePhysique].extension contains TiersBirthCommune named birthCommune 0..1 MS
+* contact[personnePhysique].extension contains TiersBirthCountry named birthCountry 0..1 MS
+* contact[personnePhysique] obeys tiers-birth-country-hors-france
+* contact[personnePhysique] obeys tiers-birth-lieu-coherent
 
 // Actif (désactivation logique, sans suppression physique)
 * active 0..1 MS

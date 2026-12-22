@@ -128,6 +128,10 @@ l'ID_MD.
 | `TiersLegalNature` | Organization | Nature juridique (codes 00–11, nomenclature PESv2 `TNatJur`) |
 | `TiersIdentifierType` | Identifier | Qualifie le type d'un identifiant |
 | `TiersBirthDate` | Organization.contact | Date de naissance d'un tiers personne physique, sur le contact `personnePhysique` |
+| `TiersBirthName` | Organization.contact | Nom de naissance (38 caractères au plus), facultatif |
+| `TiersBirthPlace` | Organization.contact | Lieu de naissance : `F` (France) ou `E` (étranger) |
+| `TiersBirthCommune` | Organization.contact | Code INSEE de la commune de naissance (5 caractères : 2 chiffres ou 2A/2B, puis 3 chiffres), pour un lieu `F` |
+| `TiersBirthCountry` | Organization.contact | Code INSEE du pays de naissance (3 derniers chiffres du code 99xxx), pour un lieu `E` |
 
 Le complément de nom utilise l'extension FR Core `shortName`, et le statut actif l'élément
 `Organization.active`.
@@ -137,9 +141,22 @@ Le complément de nom utilise l'extension FR Core `shortName`, et le statut acti
 L'identité d'un tiers personne physique (catégorie de tiers = 01) est portée par le contact
 `personnePhysique`, identifié par son `purpose` (`TiersContactPurposeCS#personne-physique`) :
 la civilité dans `name.prefix` (codes `TiersCivilityVS`), le prénom dans `name.given`, le nom dans
-`name.family` et la date de naissance dans l'extension `TiersBirthDate`, `Organization.contact`
-n'ayant pas d'élément date de naissance. Les contacts sans `purpose` restent les adresses
-d'ordre supérieur à 1 et portent obligatoirement une adresse.
+`name.family` et la naissance dans les extensions `TiersBirthDate`, `TiersBirthName`,
+`TiersBirthPlace`, `TiersBirthCommune` et `TiersBirthCountry`, `Organization.contact` n'ayant pas
+d'élément naissance. Les contacts sans `purpose` restent les adresses d'ordre supérieur à 1 et
+portent obligatoirement une adresse.
+
+Tous les éléments de naissance sont facultatifs, mais cohérents entre eux :
+
+- le lieu de naissance vaut `F` ou `E` (invariant `tiers-birth-place-code`) ;
+- une commune de naissance suppose le lieu `F`, un pays de naissance autre que la France (100)
+  suppose le lieu `E` (invariant `tiers-birth-lieu-coherent`) ;
+- une personne née à l'étranger (lieu `E`) n'a pas la France (100) pour pays de naissance
+  (invariant `tiers-birth-country-hors-france`) ;
+- formats : commune sur 5 caractères (`tiers-birth-commune-code`), pays sur 3 chiffres
+  (`tiers-birth-country-code`).
+
+Côté GEF, ces éléments correspondent à `ETIER.DTNATI`, `NMNATI`, `LINATI`, `COMNTI` et `CPNATI`.
 
 ### Terminologies
 
@@ -172,7 +189,8 @@ unique code est fixé sur le contact `personnePhysique`.
 | Exemple | Profil | Illustre |
 |---|---|---|
 | `ExempleTiersComplet` | `TiersProfile` | Tiers : SIRET, adresse d'ordre 1 et seconde adresse, complément de nom, deux comptes bancaires |
-| `ExempleTiersPersonnePhysique` | `TiersProfile` | Tiers personne physique : NIR, contact `personnePhysique` (civilité, prénom, nom, date de naissance) |
+| `ExempleTiersPersonnePhysique` | `TiersProfile` | Tiers personne physique née en France : NIR, contact `personnePhysique` (civilité, prénom, nom, date, nom, lieu `F` et commune de naissance) |
+| `ExempleTiersPersonnePhysiqueNeeEtranger` | `TiersProfile` | Tiers personne physique née à l'étranger : lieu de naissance `E` et pays de naissance |
 | `ExempleTiersEtablissementSecondaire` | `TiersEtablissementSecondaireProfile` | Site rattaché à `ExempleTiersComplet` : SIRET propre, adresse restreinte au circuit débiteur, compte propre au site |
 
 ### NamingSystem
