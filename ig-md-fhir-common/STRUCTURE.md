@@ -49,8 +49,8 @@ ig-md-fhir-common/
   `CentreResponsabiliteExtensions.fsh`, `UFExtensions.fsh`).
 - **CodeSystems / ValueSets** : `<Concept>CodeSystem.fsh` / `<Concept>ValueSet.fsh`, mais certains
   CodeSystems/ValueSets liés à une extension métier sont déclarés directement dans le fichier de
-  l'extension plutôt que dans `codesystems/`/`valuesets/` (ex. `EJCategoriePmsiCS`/`EJCategoriePmsiVS`,
-  désormais dans l'IG CPage).
+  l'extension plutôt que dans `codesystems/`/`valuesets/` (ex. `EGCodeValiditeCS`/`EGCodeValiditeVS`
+  dans `EntiteGeographiqueExtensions.fsh`).
 - **Profils socles (non instanciés directement)** : `StructureHospitaliereOrganizationProfile`
   (parent de Pôle, Service, Centre de Responsabilité, Centre d'Activité, Département, Unité
   Médicale) et `StructureHospitaliereSiteProfile` (parent de Chambre et Lit) — ne pas les confondre

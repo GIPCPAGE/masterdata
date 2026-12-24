@@ -18,7 +18,6 @@
 //   CNAVCH/IRCACH/URNOCH/URCOCH/URLICH → IG commun : extension[organismesPatronauxCommuns] (portée CORE)
 //   CAMACH → extension[numerosOrganismesPatronaux.camarca]
 //   CNRACH → extension[numerosOrganismesPatronaux.cnracl]
-//   URNOCH/URCOCH/URLICH → extension[numerosOrganismesPatronaux.urssaf]
 //
 // TVA :
 //   LTVACH/CTVACH/LTVICH/CTVICH → extension[parametresTva]
@@ -26,6 +25,7 @@
 //
 // Divers CPage :
 //   CM22CH  → extension[comptabiliteM22]
+//   ARROCH  → extension[indicateurArrondissement]
 //   ITPGCH  → extension[identifiantTpg]
 //   CATGCH/NATJCH/CATTCH/NATTCH → extension[asap] (codes ASAP du centre hospitalier et de la trésorerie)
 //
@@ -79,6 +79,7 @@ spécifiques CPage issus de la table Oracle `STR.CHO` :
     CPageEJParametresTvaExtension        named parametresTva          0..1 MS and
     CPageEJAsapExtension                 named asap                   0..1 MS and
     CPageEJComptabiliteM22Extension      named comptabiliteM22        1..1 MS and
+    CPageEJIndicateurArrondissementExtension named indicateurArrondissement 1..1 MS and
     CPageEJIdentifiantTpgExtension       named identifiantTpg         0..1 MS
 
 * extension[receveur]            ^short = "Receveur comptable (RAISCH + adresse + compte IBAN/BIC/domiciliation + téléphone)"
@@ -86,6 +87,7 @@ spécifiques CPage issus de la table Oracle `STR.CHO` :
 * extension[parametresTva]       ^short = "Paramètres TVA (lettres et comptes budgétaires)"
 * extension[asap]                ^short = "Codes ASAP (CATGCH, NATJCH, CATTCH, NATTCH)"
 * extension[comptabiliteM22]     ^short = "Comptabilité M22 activée (CM22CH : O/N)"
+* extension[indicateurArrondissement] ^short = "Gestion par arrondissement (ARROCH : O/N)"
 * extension[identifiantTpg]      ^short = "Identifiant TPG (ITPGCH)"
 * extension[statutJuridique]     ^short = "Statut juridique (STATCH), code TRE_R72"
 * extension[codeCpcm]            ^short = "Numéro CPCM (CPCMCH)"

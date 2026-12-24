@@ -277,6 +277,7 @@ Extensions simples de portée CPAGE (`string`, 0..1, `maxLength`).
 |---|---|
 | `TBICCH` (1 car.) | non publié : fixé à `V` par le référentiel CPage |
 | `CM22CH` (O/N) | `CPageEJComptabiliteM22Extension` → `extension[comptabiliteM22]` (`boolean`) |
+| `ARROCH` (O/N) | `CPageEJIndicateurArrondissementExtension` → `extension[indicateurArrondissement]` (`boolean`) |
 | `ITPGCH` (6 car.) | `CPageEJIdentifiantTpgExtension` → `extension[identifiantTpg]` |
 
 Les codes ASAP `CATGCH`/`NATJCH`/`CATTCH`/`NATTCH` sont portés par

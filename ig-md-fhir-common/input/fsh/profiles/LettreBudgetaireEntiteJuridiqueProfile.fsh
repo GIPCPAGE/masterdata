@@ -28,7 +28,9 @@ Le concept porte aussi les deux libellés de la lettre nationale (`display` pour
 le libellé court), pour qu'un système qui reçoit la lettre puisse la créer sans relire la nomenclature nationale.
 
 Chaque concept porte la période pendant laquelle l'entité juridique retient la lettre. Une lettre retirée de la liste
-garde son historique et reçoit une date de fin de validité.
+garde son historique et reçoit une date de fin de validité. Une lettre retenue sur plusieurs périodes disjointes figure
+une fois par période : le même code apparaît alors plusieurs fois dans `compose.include.concept`, chaque occurrence avec
+sa propre période. Ce ValueSet sert à publier ces périodes, pas à être expansé (`$expand` rendrait le code en double).
 """
 
 * extension contains

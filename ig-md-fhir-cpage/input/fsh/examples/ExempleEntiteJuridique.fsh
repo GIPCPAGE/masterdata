@@ -62,6 +62,7 @@ Description: "Entité juridique du CHU de Dijon avec les extensions CPage (recev
 * extension[codeCanton].valueString = "05"
 * extension[codeRegion].valueString = "27"
 * extension[comptabiliteM22].valueBoolean = true
+* extension[indicateurArrondissement].valueBoolean = false
 * extension[identifiantTpg].valueString = "021001"
 
 * address.line[0] = "1 Boulevard Jeanne d'Arc"

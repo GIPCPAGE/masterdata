@@ -183,6 +183,17 @@ Context: Organization
 * value[x] only boolean
 * valueBoolean ^short = "Comptabilité M22 (CM22CH)"
 
+// ── Gestion par arrondissement (ARROCH) ───────────────────────────────────────
+
+Extension: CPageEJIndicateurArrondissementExtension
+Id: cpage-ej-indicateur-arrondissement
+Title: "Gestion par arrondissement"
+Description: "Indique si l'établissement est géré par arrondissement (ARROCH : O=true / N=false). Attribut de portée CPage, obligatoire dans CPage."
+Context: Organization
+
+* value[x] only boolean
+* valueBoolean ^short = "Gestion par arrondissement (ARROCH)"
+
 // ── Identifiant TPG (ITPGCH) ──────────────────────────────────────────────────
 
 Extension: CPageEJIdentifiantTpgExtension

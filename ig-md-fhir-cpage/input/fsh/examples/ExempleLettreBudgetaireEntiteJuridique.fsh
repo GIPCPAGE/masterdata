@@ -43,7 +43,7 @@ Description: "Lettres budgétaires retenues par une entité juridique, avec leur
 * compose.include.concept[=].extension[numeroTalonOptique].valueString = "042"
 
 * compose.include.concept[+].code = #K
-* compose.include.concept[=].display = "PHARMACIE"
+* compose.include.concept[=].display = "HOSPICE"
 * compose.include.concept[=].extension[dateDebutValidite].valueDate = "2019-01-01"
 * compose.include.concept[=].extension[dateFinValidite].valueDate = "2022-12-31"
 * compose.include.concept[=].extension[codeTg].valueString = "K0"
