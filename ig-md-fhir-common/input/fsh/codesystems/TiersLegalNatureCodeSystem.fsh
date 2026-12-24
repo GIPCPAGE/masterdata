@@ -16,7 +16,7 @@ non présent dans la définition PESv2 originale.
 
 Pour toute question relative à la maintenance de cette liste, se référer à la documentation officielle
 PESv2 disponible sur le portail de la DGFiP (https://www.collectivites-locales.gouv.fr/finances-locales/pesv2)."""
-* ^version = "1.0.0"
+* ^version = "1.1.0"
 * ^status = #active
 * ^experimental = false
 * ^publisher = "DGFiP — Direction Générale des Finances Publiques"

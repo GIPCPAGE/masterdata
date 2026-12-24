@@ -20,19 +20,14 @@ Expression: "value.ofType(string).matches('^[FE]$')"
 Invariant: tiers-birth-commune-code
 Description: "Le code INSEE de la commune de naissance compte 5 caractères : 2 chiffres (2A ou 2B pour la Corse), puis 3 chiffres."
 Severity: #error
-Expression: "value.ofType(string).matches('^([0-9]{2}|2A|2B)[0-9]{3}$')"
-
-Invariant: tiers-birth-country-code
-Description: "Le code INSEE du pays de naissance compte 3 chiffres (les 3 derniers du code 99xxx)."
-Severity: #error
-Expression: "value.ofType(string).matches('^[0-9]{3}$')"
+Expression: "value.ofType(Coding).code.matches('^([0-9]{2}|2A|2B)[0-9]{3}$')"
 
 Invariant: tiers-birth-country-hors-france
-Description: "Une personne née à l'étranger (lieu de naissance E) n'a pas la France (100) pour pays de naissance."
+Description: "Une personne née à l'étranger (lieu de naissance E) n'a pas la France (FR) pour pays de naissance."
 Severity: #error
-Expression: "extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string) = 'E' implies extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-country').value.ofType(string) != '100'"
+Expression: "extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string) = 'E' implies extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-country').value.ofType(Coding).code != 'FR'"
 
 Invariant: tiers-birth-lieu-coherent
-Description: "Les codes suivent le lieu de naissance : une commune suppose le lieu F (France), un pays autre que la France (100) le lieu E (étranger)."
+Description: "Les codes suivent le lieu de naissance, qui doit alors être renseigné : une commune suppose le lieu F (France), un pays le lieu E (étranger)."
 Severity: #error
-Expression: "(extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-commune').exists() implies extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string) = 'F') and (extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-country').exists() implies (extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string) = 'E' or (extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string) = 'F' and extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-country').value.ofType(string) = '100')))"
+Expression: "(extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-commune').exists() implies (extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string).exists() and extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string) = 'F')) and (extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-country').exists() implies (extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string).exists() and extension('https://www.cpage.fr/ig/masterdata/common/StructureDefinition/tiers-birth-place').value.ofType(string) = 'E'))"

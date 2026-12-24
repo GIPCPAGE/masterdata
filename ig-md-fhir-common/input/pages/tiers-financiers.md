@@ -130,8 +130,8 @@ l'ID_MD.
 | `TiersBirthDate` | Organization.contact | Date de naissance d'un tiers personne physique, sur le contact `personnePhysique` |
 | `TiersBirthName` | Organization.contact | Nom de naissance (38 caractères au plus), facultatif |
 | `TiersBirthPlace` | Organization.contact | Lieu de naissance : `F` (France) ou `E` (étranger) |
-| `TiersBirthCommune` | Organization.contact | Code INSEE de la commune de naissance (5 caractères : 2 chiffres ou 2A/2B, puis 3 chiffres), pour un lieu `F` |
-| `TiersBirthCountry` | Organization.contact | Code INSEE du pays de naissance (3 derniers chiffres du code 99xxx), pour un lieu `E` |
+| `TiersBirthCommune` | Organization.contact | Commune de naissance, `Coding` du COG historisé `communes-fr-cs` (code INSEE de 5 caractères : 2 chiffres ou 2A/2B, puis 3 chiffres), liaison extensible aux communes actives, pour un lieu `F` |
+| `TiersBirthCountry` | Organization.contact | Pays de naissance, `Coding` du référentiel pivot `pays-cs` (code ISO 3166-1 alpha-2 ; le code INSEE 99xxx de la GEF se convertit par la propriété `codeInseePays`), liaison extensible à `PaysVS`, pour un lieu `E` |
 
 Le complément de nom utilise l'extension FR Core `shortName`, et le statut actif l'élément
 `Organization.active`.
@@ -149,12 +149,12 @@ portent obligatoirement une adresse.
 Tous les éléments de naissance sont facultatifs, mais cohérents entre eux :
 
 - le lieu de naissance vaut `F` ou `E` (invariant `tiers-birth-place-code`) ;
-- une commune de naissance suppose le lieu `F`, un pays de naissance autre que la France (100)
-  suppose le lieu `E` (invariant `tiers-birth-lieu-coherent`) ;
-- une personne née à l'étranger (lieu `E`) n'a pas la France (100) pour pays de naissance
+- une commune de naissance suppose le lieu `F`, un pays de naissance le lieu `E` ; le lieu doit
+  alors être renseigné (invariant `tiers-birth-lieu-coherent`) ;
+- une personne née à l'étranger (lieu `E`) n'a pas la France (`FR`) pour pays de naissance
   (invariant `tiers-birth-country-hors-france`) ;
-- formats : commune sur 5 caractères (`tiers-birth-commune-code`), pays sur 3 chiffres
-  (`tiers-birth-country-code`).
+- format : code de la commune sur 5 caractères (`tiers-birth-commune-code`) ; le pays est un code
+  du référentiel pivot `pays-cs`.
 
 Côté GEF, ces éléments correspondent à `ETIER.DTNATI`, `NMNATI`, `LINATI`, `COMNTI` et `CPNATI`.
 

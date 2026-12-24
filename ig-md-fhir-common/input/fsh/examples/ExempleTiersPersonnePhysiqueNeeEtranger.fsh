@@ -8,7 +8,7 @@ Title: "Tiers personne physique née à l'étranger (débiteur)"
 Description: "Exemple d'une personne physique née à l'étranger : lieu de naissance E et pays de naissance, sans commune. Catégorie de tiers 01 (personne physique)."
 
 * identifier[etierId].value = "TIERS345679"
-* identifier[nir].value = "223456789012345"
+* identifier[nir].value = "175049910912370"
 * active = true
 
 * name = "Dupont"
@@ -16,14 +16,14 @@ Description: "Exemple d'une personne physique née à l'étranger : lieu de nais
 * extension[tgCategory].valueCodeableConcept = https://www.cpage.fr/ig/masterdata/common/CodeSystem/tiers-category-cs#01 "Personne physique"
 * extension[legalNature].valueCodeableConcept = https://www.cpage.fr/ig/masterdata/common/CodeSystem/tiers-legal-nature-cs#01 "Particulier"
 
-// Personne physique : civilité, prénom, nom, naissance en France (lieu E, pays)
+// Personne physique : civilité, prénom, nom, naissance à l'étranger (lieu E, pays : Allemagne, INSEE 99109)
 * contact[personnePhysique].name.prefix = "M"
 * contact[personnePhysique].name.given = "Jean"
 * contact[personnePhysique].name.family = "Dupont"
 * contact[personnePhysique].extension[birthDate].valueDate = "1975-04-12"
-* contact[personnePhysique].extension[birthName].valueString = "Benali"
+* contact[personnePhysique].extension[birthName].valueString = "Müller"
 * contact[personnePhysique].extension[birthPlace].valueString = "E"
-* contact[personnePhysique].extension[birthCountry].valueString = "352"
+* contact[personnePhysique].extension[birthCountry].valueCoding = https://www.cpage.fr/ig/masterdata/common/CodeSystem/pays-cs#DE "Allemagne"
 
 * address.line[0] = "15 Rue de la République"
 * address.city = "Lyon"

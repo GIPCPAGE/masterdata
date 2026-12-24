@@ -6,7 +6,7 @@ CodeSystem: TiersCivilityCS
 Id: tiers-civility-cs
 Title: "Civilité"
 Description: "Codes de civilité, alignés sur la table des civilités de la GEF (ECIVI). Utilisé pour les débiteurs de Catégorie de tiers = 01 (Personne physique)."
-* ^version = "1.0.0"
+* ^version = "2.0.0"
 * ^status = #active
 * ^experimental = false
 * ^caseSensitive = true

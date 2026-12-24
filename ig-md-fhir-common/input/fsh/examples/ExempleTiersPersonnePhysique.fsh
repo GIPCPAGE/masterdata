@@ -23,7 +23,7 @@ Description: "Exemple d'une personne physique de rôle débiteur, avec NIR, civi
 * contact[personnePhysique].extension[birthDate].valueDate = "1975-04-12"
 * contact[personnePhysique].extension[birthName].valueString = "Durand"
 * contact[personnePhysique].extension[birthPlace].valueString = "F"
-* contact[personnePhysique].extension[birthCommune].valueString = "69123"
+* contact[personnePhysique].extension[birthCommune].valueCoding = https://www.cpage.fr/ig/masterdata/common/CodeSystem/communes-fr-cs#69123 "Lyon"
 
 * address.line[0] = "15 Rue de la République"
 * address.city = "Lyon"
