@@ -25,7 +25,7 @@ IG Socle Commun (ig-md-fhir-common)
         ▼
 IG CPage (ce guide)
   CPageEntiteJuridiqueProfile, CPageEntiteGeographiqueProfile, CPageUFProfile,
-  CPageSecteurBudgetaireProfile
+  CPageSecteurBudgetaireProfile, CPageLettreBudgetaireEntiteJuridiqueProfile
   + terminologies CPage (paramètres applicatifs)
 ```
 
@@ -42,6 +42,7 @@ adresse, hiérarchie organisationnelle, etc.).
 | `CPageEntiteGeographiqueProfile` | `EntiteGeographiqueProfile` | `STR.ETA` | Commentaires FSH uniquement |
 | `CPageUFProfile` | `UFProfile` | `STR.UFO` | Commentaires FSH uniquement |
 | `CPageSecteurBudgetaireProfile` | `SecteurBudgetaireProfile` | `SSBU` | Modèle Master Data uniquement (aucun DDL ni export de SSBU) |
+| `CPageLettreBudgetaireEntiteJuridiqueProfile` | `LettreBudgetaireEntiteJuridiqueProfile` | `SBUD` | DDL de `SBUD_H`, qui copie les colonnes de `SBUD` |
 | `CPageParametresApplicatifProfile` | *(aucun — `Parent: Parameters`)* | *(aucune — source Java `master-data-api`)* | Voir [Paramètres techniques](parametres-techniques.html) |
 
 Pour les trois profils de structure hospitalière, aucun export DDL équivalent n'existe pour `STR.CHO`,
@@ -52,10 +53,16 @@ section du document de mapping détaillé.
 
 #### CPageEntiteJuridiqueProfile
 
-Ajoute, depuis `STR.CHO`, le receveur comptable (raison sociale, adresse, RIB,
-BIC/IBAN, poste comptable, téléphones), les numéros d'organismes patronaux
-(accident du travail, retraite complémentaire, CNAVTS, IRCANTEC, CAMARCA, CNRACL,
-URSSAF), les paramètres de TVA et trois indicateurs (M22, TPG, BIC). Le profil
+Ajoute, depuis `STR.CHO`, le receveur comptable (raison sociale, adresse, compte
+bancaire en IBAN seul avec BIC et domiciliation, poste comptable, téléphones), les
+numéros d'organismes patronaux de portée CPAGE (accident du travail, retraite
+complémentaire, CAMARCA, CNRACL ; CNAVTS, IRCANTEC et URSSAF sont dans l'IG commun), le statut juridique (code de la
+TRE_R72), le numéro CPCM, la catégorie PMSI, la localisation DOM/TOM, les numéros
+émetteur, le code CEDEX de l'adresse, les horaires, le numéro de lot, le code canton, le code région, les lettres et comptes budgétaires de
+TVA, les codes ASAP (catégorie et nature juridique du centre hospitalier et de la
+trésorerie) et deux indicateurs (M22, TPG). Le RIB découpé, l'indicateur BIC et les
+taux de TVA récupérable ne sont pas publiés : ils restent gérés par le référentiel
+CPage. Le profil
 parent `EntiteJuridiqueProfile` (IG commun) porte déjà, indépendamment de CPage, le
 rattachement à un GHT et la liste des Centres de Responsabilité membres — ce guide
 ne les redéfinit pas.
@@ -81,6 +88,27 @@ Ajoute, depuis `SSBU`, le code de l'établissement de rattachement du secteur
 `SecteurBudgetaireProfile` (IG commun) porte le reste : identité administrative,
 URSSAF, lettre budgétaire, rattachement à une entité géographique ou à un groupement
 hospitalier. Le mapping vient du modèle Master Data : aucun DDL de `SSBU` n'existe dans ce dépôt.
+
+#### CPageLettreBudgetaireEntiteJuridiqueProfile
+
+Profil d'un `ValueSet` : les lettres de la nomenclature nationale des lettres budgétaires que retient une entité
+juridique. Le profil parent `LettreBudgetaireEntiteJuridiqueProfile` (IG commun) porte l'entité juridique
+propriétaire, la sélection de concepts du CodeSystem `lettre-budgetaire-cs` et la période de chaque lettre retenue.
+Ce profil ajoute, sur chaque concept, six informations que le budget du référentiel CPage (`SBUD`) porte pour la
+lettre et que la nomenclature nationale n'a pas :
+
+| Extension | Colonne `SBUD` | Contenu | Cardinalité |
+|---|---|---|---|
+| `cpage-lbej-code-tg` | `LBTGBUD` | code transmis au comptable public (2 caractères) | 1..1 |
+| `cpage-lbej-code-3c` | `LB3BUD` | code sur 3 caractères, unique parmi les lettres de l'entité juridique | 1..1 |
+| `cpage-lbej-siret` | `SIREBUD` | SIRET (14 chiffres) | 0..1 |
+| `cpage-lbej-ics-sepa` | `IDCSBUD` | identifiant de créancier SEPA (13 caractères) | 0..1 |
+| `cpage-lbej-numero-tipi` | `TIPIBUD` | numéro client de paiement en ligne (6 chiffres) | 0..1 |
+| `cpage-lbej-numero-talon-optique` | `NUMEBUD` | numéro de talon optique (3 caractères) | 0..1 |
+
+Les colonnes sont citées d'après le DDL de la table d'historique `SBUD_H`, qui copie celles de `SBUD`. Les libellés,
+la date de fin et les sections de financement de `SBUD` ne sont pas portés : le libellé est celui de la lettre
+nationale, et le budget lui-même reste géré par le référentiel.
 
 #### CPageParametresApplicatifProfile
 
