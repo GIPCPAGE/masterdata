@@ -39,11 +39,11 @@ Description: "Code de validité d'une entité de la structure hospitalière : I=
 Extension: EGSecteurSanitaireExtension
 Id: eg-secteur-sanitaire
 Title: "Secteur sanitaire"
-Description: "Code du secteur sanitaire auquel appartient le site (SSSA_SESASSA — FK table SSSA, 3 chars)."
+Description: "Secteur sanitaire auquel appartient le site (SSSA_SESASSA — FK table SSSA). Le secteur sanitaire est une ressource de la structure : l'extension le référence, comme les autres rattachements de la structure."
 Context: Organization
 
-* value[x] only string
-* valueString ^short = "Code secteur sanitaire (SSSA_SESASSA — 3 chars)"
+* value[x] only Reference(SecteurSanitaireProfile)
+* valueReference ^short = "Secteur sanitaire"
 
 // ── Code NAF (CNAFET) ────────────────────────────────────────────────────────
 
