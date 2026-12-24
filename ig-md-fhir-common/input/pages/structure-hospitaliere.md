@@ -161,7 +161,7 @@ consommateurs.
 | Centre de Responsabilité | Code de validité, lettre budgétaire (obligatoire dans CPage), code secteur budgétaire, code direction transversale ; attributs locaux : discipline d'équipement (extension FR Core), code du groupement hospitalier, nom du responsable (contact) |
 | Unité Fonctionnelle | Site de localisation géographique (obligatoire), pôle optionnel, type d'UF médicale, indicateur séances, classe dominante, lits urgence, activité libérale, maternité, confidentialité, UF de responsabilité, lettre budgétaire (obligatoire), domaine d'activité, libellé très long, type d'autorisation UM, type d'autorisation urgence, catégorie d'UF, regroupements analytiques (RU1/RU2/urgence, centre d'activité, département, section de prix de revient...) |
 | Chambre | Indicateur chambre individuelle, code de validité ; période de validité par l'extension commune aux entités physiques |
-| Lit | Type de lit (9 valeurs : standard, bébé, hospitalisation, isolement, pédiatrie, soins, urgences, chirurgie, rééducation), indicateur lit de séances, date d'indisponibilité, type d'autorisation |
+| Lit | Indicateur lit de séances, date d'indisponibilité, type d'autorisation ; le type de lit, liste propre à CPage, est défini par l'IG CPage (profil `CPageLitProfile`) |
 | Toutes (Organization et Location) | `StrHCodeInterneExtension` — code interne SIH source, générique |
 
 ### Lettres budgétaires d'une entité juridique

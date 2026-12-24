@@ -433,6 +433,20 @@ porté par `Organization.partOf` (profil commun).
 
 ---
 
+## 7. CPageLitProfile
+
+- **Parent** : `LitProfile` (`ig-md-fhir-common`).
+- **Table source** : `PAT.LLI`.
+
+`LitProfile` (IG commun) porte le lit ; le type de lit, liste propre à CPage sans équivalent national, n'est
+défini que dans l'IG CPage (décision PB-Q03 du type de lit) :
+
+| Colonne `PAT.LLI` | Élément FHIR |
+|---|---|
+| `CARALL` (1 car.) | `extension[typeLit]` (`cpage-lit-type-lit`), `valueCode` lié (required) à `TypeLitVS` |
+
+---
+
 ## Terminologies CPage
 
 | CodeSystem / ValueSet | Codes | Utilisé par |

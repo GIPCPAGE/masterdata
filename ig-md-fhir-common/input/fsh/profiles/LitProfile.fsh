@@ -12,7 +12,7 @@
 //   VALILL (I/V) → status + extension[codeValidite]
 //   DAINLL        → extension[dateIndisponibilite] (optionnel)
 //   NUTELL        → telecom.phone
-//   CARALL (A/B/H/I/P/S/U/C/R) → extension[typeLit]
+//   CARALL (type de lit)       → IG CPage : extension[typeLit] de CPageLitProfile (liste propre à CPage)
 //   LISELL (O/N) → extension[indicateurSeances]
 //   REACLL (3 chars) → extension[typeAutorisation]
 //
@@ -90,7 +90,6 @@ Hérite de `StructureHospitaliereSiteProfile` (issu de `FRCoreLocationProfile`).
 
 * extension contains
     LitCodeValiditeExtension          named codeValidite          0..1 MS and
-    LitTypeLitExtension               named typeLit               0..1 MS and
     LitIndicateurSeancesExtension     named indicateurSeances     0..1 MS and
     LitDateIndisponibiliteExtension   named dateIndisponibilite   0..1 MS and
     LitTypeAutorisationExtension      named typeAutorisation      0..1 MS
@@ -98,7 +97,6 @@ Hérite de `StructureHospitaliereSiteProfile` (issu de `FRCoreLocationProfile`).
 * extension[periodeValidite]     ^short = "Période de validité (DAEFLL / DAFILL), extension commune aux entités physiques"
 * extension[libelleDiffusion]    ^short = "Libellé de diffusion"
 * extension[codeValidite]        ^short = "Code validité (VALILL : I=Invalide / V=Valide)"
-* extension[typeLit]             ^short = "Type de lit (CARALL : A/B/H/I/P/S/U/C/R)"
 * extension[indicateurSeances]   ^short = "Lit de séances (LISELL : O/N)"
 * extension[dateIndisponibilite] ^short = "Date d'indisponibilité (DAINLL)"
 * extension[typeAutorisation]    ^short = "Type d'autorisation du lit (REACLL — 3 chars)"

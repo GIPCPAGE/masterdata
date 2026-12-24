@@ -25,8 +25,8 @@ IG Socle Commun (ig-md-fhir-common)
         ▼
 IG CPage (ce guide)
   CPageEntiteJuridiqueProfile, CPageEntiteGeographiqueProfile, CPageUFProfile,
-  CPageSecteurBudgetaireProfile, CPageLettreBudgetaireEntiteJuridiqueProfile
-  + terminologies CPage (paramètres applicatifs)
+  CPageSecteurBudgetaireProfile, CPageLettreBudgetaireEntiteJuridiqueProfile, CPageLitProfile
+  + terminologies CPage (paramètres applicatifs, type de lit)
 ```
 
 Chaque profil CPage a pour unique responsabilité d'ajouter les extensions
@@ -43,6 +43,7 @@ adresse, hiérarchie organisationnelle, etc.).
 | `CPageUFProfile` | `UFProfile` | `STR.UFO` | Commentaires FSH uniquement |
 | `CPageSecteurBudgetaireProfile` | `SecteurBudgetaireProfile` | `SSBU` | Modèle Master Data uniquement (aucun DDL ni export de SSBU) |
 | `CPageLettreBudgetaireEntiteJuridiqueProfile` | `LettreBudgetaireEntiteJuridiqueProfile` | `SBUD` | DDL de `SBUD_H`, qui copie les colonnes de `SBUD` |
+| `CPageLitProfile` | `LitProfile` | `PAT.LLI` | Type de lit (`CARALL`), liste CPage `TypeLitVS` |
 | `CPageParametresApplicatifProfile` | *(aucun — `Parent: Parameters`)* | *(aucune — source Java `master-data-api`)* | Voir [Paramètres techniques](parametres-techniques.html) |
 
 Pour les trois profils de structure hospitalière, aucun export DDL équivalent n'existe pour `STR.CHO`,
@@ -127,6 +128,7 @@ successives. Voir la page dédiée
 |---|---|---|
 | `CPageParametresApplicatifTypeCodeSystem` | `A`/`S`/`U`/`C`/`D`/`P` | Type fonctionnel d'un paramètre applicatif (source : `TypeParametreEnum`, `master-data-api`) |
 | `CPageParametresApplicatifTypeDonneeCodeSystem` | `B`/`D`/`I`/`S`/`F`/`C` | Type de la valeur d'un paramètre applicatif (source : `TypeDonneeEnum`, `master-data-api`) |
+| `TypeLitCS` (`type-lit-cs`) | `A`/`B`/`C`/`H`/`I`/`P`/`R`/`S`/`U` | Type de lit (énumération du module patient CPage, colonne `PAT.LLI.CARALL`), liste propre à CPage publiée par `master-data-api` ; son ValueSet est `TypeLitVS` (`type-lit-vs`) |
 
 Chaque CodeSystem est accompagné d'un ValueSet `required` du même nom.
 
