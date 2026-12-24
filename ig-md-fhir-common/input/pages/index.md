@@ -110,9 +110,9 @@ fusions (communes nouvelles / communes déléguées). Détails dans la page
 | Domaine | Profils | Nombre |
 |---|---|---|
 | Tiers financiers | `TiersProfile`, `TiersEtablissementSecondaireProfile` | 2 |
-| Structure hospitalière | `EntiteJuridiqueProfile`, `EntiteGeographiqueProfile`, `GHTProfile`, `StructureHospitaliereOrganizationProfile` (socle), `PoleProfile`, `ServiceProfile`, `SecteurBudgetaireProfile`, `UniteGestionProfile`, `DirectionTransversaleProfile`, `SectionAnalyseProfile`, `CentreResponsabiliteProfile`, `CentreActiviteProfile`, `DepartementProfile`, `UniteMedicaleProfile`, `UFProfile`, `PacUacProfile`, `StructureHospitaliereSiteProfile` (socle), `BatimentProfile`, `ChambreProfile`, `LitProfile`, `SalleExamenProfile` | 21 |
+| Structure hospitalière | `EntiteJuridiqueProfile`, `EntiteGeographiqueProfile`, `GHTProfile`, `StructureHospitaliereOrganizationProfile` (socle), `PoleProfile`, `ServiceProfile`, `SecteurBudgetaireProfile`, `UniteGestionProfile`, `DirectionTransversaleProfile`, `SecteurSanitaireProfile`, `SectionAnalyseProfile`, `CentreResponsabiliteProfile`, `CentreActiviteProfile`, `DepartementProfile`, `UniteMedicaleProfile`, `UFProfile`, `PacUacProfile`, `StructureHospitaliereSiteProfile` (socle), `BatimentProfile`, `ChambreProfile`, `LitProfile`, `SalleExamenProfile` | 22 |
 | Référentiel géographique | `CommuneFrancaiseProfile` | 1 |
-| **Total** | | **24** |
+| **Total** | | **25** |
 
 Le détail (parent FHIR, table Oracle source ou absence, rôle métier) est présenté profil par profil
 dans les deux pages de domaine.
@@ -130,13 +130,13 @@ principalement en trois familles :
   (`strh-libelle-diffusion`) et le code interne (`strh-code-interne`) sont des extensions communes de cet IG.
   Les entités qui n'ont pas encore été alignées (Pôle, Service, CR, UF, Chambre, Lit) portent encore une
   extension propre `periodValidite`, à remplacer par `usePeriod`. S'y ajoutent les attributs métier
-  propres à chaque entité (ex. lettre budgétaire du CR, type UF médicale, type de lit, etc.).
+  propres à chaque entité (ex. lettre budgétaire du CR, type UF médicale, etc.).
 - **Communes** (6 extensions) : codes postaux (répétables), code département, code région, dates de
   validité et de mise à jour du référentiel INSEE.
 
 Cet IG définit également une **vingtaine de CodeSystems/ValueSets** — nomenclatures PESv2 (catégorie
-tiers, nature juridique, type d'identifiant), nomenclatures internes CPage (type de lit, type de
-service, catégorie PMSI, etc.), et le CodeSystem des communes françaises COG INSEE — ainsi que
+tiers, nature juridique, type d'identifiant), nomenclatures internes (type de
+service, etc.), et le CodeSystem des communes françaises COG INSEE — ainsi que
 **4 SearchParameter** personnalisés (recherche par rôle de tiers, par IBAN, par catégorie de tiers et par
 nature juridique).
 

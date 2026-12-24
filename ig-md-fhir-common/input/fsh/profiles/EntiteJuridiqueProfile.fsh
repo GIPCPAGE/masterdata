@@ -16,24 +16,22 @@
 //   FISICH              → identifier[finessHQ]       FINESS siège (si différent)
 //   SCET_CAETCET        → extension[sae] (FR Core fr-core-organization-sae-categorie, sous-ensemble de TRE_R66)
 //   (dates de validité) → extension[usePeriod] (extension standard organization-period, héritée de FR Core)
-//   STATCH/LIBJCH       → extension[statutJuridique]
 //   CAPECH              → extension[codeApe]
-//   CPCMCH              → extension[codeCpcm]
-//   CAPMCH              → extension[categoriePmsi]
+//   CNAVCH/IRCACH       → extension[organismesPatronauxCommuns].extension[cnavts|ircantec]
+//   URNOCH/URCOCH/URLICH → extension[organismesPatronauxCommuns].extension[urssaf]
 //   AD1/2/3CCH          → address[0].line[0..2]
 //   COP_NCPOPO          → address[0].postalCode
 //   BUDCCH              → address[0].city
-//   COCECH              → extension[codeCedex]
-//   COCOCH              → address[0].extension:inseeCode (FR Core fr-core-address-insee-code, TRE_R13)
-//   CDOMCH              → extension[localisationDomTom]
-//   CREGCH              → non exposé (FR Core n'a pas d'extension de région)
+//   (commune référencée) → address[0].extension:inseeCode (FR Core fr-core-address-insee-code, code INSEE complet, TRE_R13)
+//   COCOCH              → non publié, déduit de la commune par le référentiel
+//   CREGCH              → IG CPage : extension[codeRegion] (FR Core n'a pas d'extension de région)
 //   NROTCH              → telecom[0] phone
 //   NFAXCH              → telecom[1] fax
 //   WEBCCH              → telecom[2] url
-//   NNETCH / NNECCH     → extension[numerosEmetteur]
-//   ARROCH              → extension[indicateurArrondissement]
 //
-// Champs CPage-spécifiques → CPageEntiteJuridiqueProfile (ig-md-fhir-cpage)
+// Champs CPage-spécifiques → CPageEntiteJuridiqueProfile (ig-md-fhir-cpage) : statut juridique (STATCH), CPCM (CPCMCH),
+// catégorie PMSI (CAPMCH), code CEDEX de l'adresse (COCECH), localisation DOM/TOM (CDOMCH), numéros émetteur
+// (NNETCH/NNECCH), receveur, caisses sociales, TVA, ASAP, M22, TPG.
 
 Profile: EntiteJuridiqueProfile
 Parent: FRCoreOrganizationEtablissementProfile
@@ -146,7 +144,7 @@ CPage : receveur comptable, numéros sociaux (URSSAF/CNRACL/IRCANTEC), TVA, TPG,
 * address.extension[inseeCode] MS
 * address.line.extension contains $adxp-deliveryInstallationArea named bureauDistributeur 0..1 MS
 * address.line.extension[bureauDistributeur] ^short = "Bureau distributeur, quand il diffère de la commune"
-* address.extension[inseeCode] ^short = "Code commune INSEE (COCOCH), extension FR Core fr-core-address-insee-code"
+* address.extension[inseeCode] ^short = "Commune référencée (code INSEE complet), extension FR Core fr-core-address-insee-code ; COCOCH n'est pas publié, le référentiel le déduit de la commune"
 
 // ── Télécoms ──────────────────────────────────────────────────────────────────
 
@@ -175,23 +173,11 @@ CPage : receveur comptable, numéros sociaux (URSSAF/CNRACL/IRCANTEC), TVA, TPG,
 // ── Extensions spécifiques entité juridique (Common IG) ──────────────────────
 
 * extension contains
-    EJStatutJuridiqueExtension       named statutJuridique       0..1 MS and
     EJCodeApeExtension               named codeApe               0..1 MS and
-    EJCodeCpcmExtension              named codeCpcm              0..1 MS and
-    EJCategoriePmsiExtension         named categoriePmsi         0..1 MS and
-    EJCodeCedexExtension             named codeCedex             0..1 MS and
-    EJLocalisationDomTomExtension    named localisationDomTom    0..1 MS and
-    EJNumerosEmetteurExtension       named numerosEmetteur       0..1 MS and
-    EJIndicateurArrondissementExtension named indicateurArrondissement 0..1 MS
+    EJOrganismesPatronauxExtension   named organismesPatronauxCommuns 0..1 MS
 
-* extension[statutJuridique]        ^short = "Statut juridique (STATCH/LIBJCH)"
 * extension[codeApe]                ^short = "Code APE / NAF (CAPECH)"
-* extension[codeCpcm]               ^short = "Numéro CPCM (CPCMCH)"
-* extension[categoriePmsi]          ^short = "Catégorie PMSI (CAPMCH : 10/20/21/22/30/40)"
-* extension[codeCedex]              ^short = "Code CEDEX (COCECH)"
-* extension[localisationDomTom]     ^short = "Localisation DOM/TOM 970-974 (CDOMCH)"
-* extension[numerosEmetteur]        ^short = "Numéros émetteur EH (NNETCH/NNECCH)"
-* extension[indicateurArrondissement] ^short = "Indicateur arrondissement O/N (ARROCH)"
+* extension[organismesPatronauxCommuns] ^short = "Organismes sociaux de portée CORE : CNAVTS, IRCANTEC, URSSAF (CNAVCH, IRCACH, URNOCH/URCOCH/URLICH)"
 
 // ── Hiérarchie : GHT parent ──────────────────────────────────────────────────
 // Conforme FR Core structure_entites.html : l'EJ est membre d'un GHT.

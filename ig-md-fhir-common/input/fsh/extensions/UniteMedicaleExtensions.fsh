@@ -9,7 +9,7 @@
 Extension: UMCodeValiditeExtension
 Id: um-code-validite
 Title: "Code de validité de l'unité médicale"
-Description: "Code de validité de l'unité médicale (F=Fermé / I=Invalide / V=Valide)."
+Description: "Code de validité de l'unité médicale (I=Invalide / V=Valide)."
 Context: Organization
 * value[x] only code
 * valueCode from EGCodeValiditeVS (required)
@@ -38,14 +38,6 @@ Description: "Type d'autorisation de l'unité médicale (20 caractères au plus)
 Context: Organization
 * value[x] only string
 * valueString ^short = "Code du type d'autorisation"
-
-Extension: UMCodeCpmExtension
-Id: um-code-cpm
-Title: "Code CPM de l'unité médicale"
-Description: "Code CPM de l'unité médicale (3 caractères au plus), doublon probable de la catégorie PMSI. Attribut de portée LOCAL, actif selon le tenant."
-Context: Organization
-* value[x] only string
-* valueString ^short = "Code CPM"
 
 Extension: UMCodePmsiExtension
 Id: um-code-pmsi

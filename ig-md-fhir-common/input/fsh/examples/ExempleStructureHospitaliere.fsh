@@ -23,7 +23,41 @@ Description: "Entité légale du Centre Hospitalier Universitaire de Dijon."
 * identifier[siren].value = "262100043"
 
 * identifier[choCode].system = "https://www.cpage.fr/ig/masterdata/common/identifiers/cho-code"
-* identifier[choCode].value = "CHU21"
+* identifier[choCode].value = "CH"
+
+* identifier[finess].system = "https://finess.esante.gouv.fr"
+* identifier[finess].value = "210780581"
+* identifier[finess].type.coding.system = "https://hl7.fr/ig/fhir/core/CodeSystem/fr-core-cs-v2-0203"
+* identifier[finess].type.coding.code = #FINEJ
+
+* identifier[finessHQ].system = "https://finess.esante.gouv.fr/siege"
+* identifier[finessHQ].value = "210780581"
+
+* identifier[tva].system = "urn:oid:1.2.250.1.69.1.1011"
+* identifier[tva].value = "FR12262100043"
+
+* alias[0] = "CHU Dijon"
+* alias[1] = "CHU DIJON"
+* extension[shortName].valueString = "CHU Dijon"
+* extension[usePeriod].valuePeriod.start = "2020-01-01"
+* extension[sae].valueCodeableConcept.coding.system = "https://mos.esante.gouv.fr/NOS/TRE_R66-CategorieEtablissement/FHIR/TRE-R66-CategorieEtablissement"
+* extension[sae].valueCodeableConcept.coding.code = #101
+* extension[codeApe].valueString = "8610Z"
+* extension[organismesPatronauxCommuns].extension[cnavts].valueString = "1234567890"
+* extension[organismesPatronauxCommuns].extension[ircantec].valueString = "1234567890123"
+* extension[organismesPatronauxCommuns].extension[urssaf].extension[numero].valueString = "210000000000001"
+* extension[organismesPatronauxCommuns].extension[urssaf].extension[code].valueString = "2100"
+* extension[organismesPatronauxCommuns].extension[urssaf].extension[libelle].valueString = "URSSAF DIJON"
+
+* address.line[0] = "1 Boulevard Jeanne d'Arc"
+* address.postalCode = "21079"
+* address.city = "DIJON"
+* address.country = "FR"
+* address.extension[inseeCode].valueCoding.system = "https://mos.esante.gouv.fr/NOS/TRE_R13-CommuneOM/FHIR/TRE-R13-CommuneOM"
+* address.extension[inseeCode].valueCoding.code = #21231
+
+* telecom[telephone].system = #phone
+* telecom[telephone].value = "0380293030"
 
 * type[legalEntityType].coding.system = "https://hl7.fr/ig/fhir/core/CodeSystem/fr-core-cs-v2-3307"
 * type[legalEntityType].coding.code = #LEGAL-ENTITY
@@ -64,6 +98,33 @@ Description: "Site géographique Bocage Central du CHU Dijon."
 
 * partOf = Reference(ExempleEntiteJuridiqueCHUDijon)
 
+* extension[secteurSanitaire].valueReference = Reference(ExempleSecteurSanitaireDijon)
+
+// ── Secteur sanitaire ─────────────────────────────────────────────────────────
+
+Instance: ExempleSecteurSanitaireDijon
+InstanceOf: SecteurSanitaireProfile
+Usage: #example
+Title: "Exemple Secteur sanitaire — Dijon"
+Description: "Secteur sanitaire (liste SSSA) auquel appartient le site Bocage Central. Hors de la hiérarchie de la structure : sans partOf."
+
+* id = "secteur-sanitaire-dijon"
+* meta.profile = "https://www.cpage.fr/ig/masterdata/common/StructureDefinition/strh-secteur-sanitaire-profile"
+* active = true
+* name = "Secteur sanitaire de Dijon"
+* alias = "Sect. Dijon"
+
+* identifier[strHId].system = "https://www.cpage.fr/ig/masterdata/common/identifiers/strh"
+* identifier[strHId].value = "chu-dijon-ss-001"
+
+* identifier[ssCode].system = "https://www.cpage.fr/ig/masterdata/common/identifiers/ss-code"
+* identifier[ssCode].value = "21A"
+
+* type[secteurSanitaireType].coding.system = "https://hl7.fr/ig/fhir/core/CodeSystem/fr-core-cs-v2-3307"
+* type[secteurSanitaireType].coding.code = #SECTEUR-SANITAIRE
+
+* extension[shortName].valueString = "Sect. Dijon"
+
 // ── Pôle ──────────────────────────────────────────────────────────────────────
 
 Instance: ExemplePoleMedecine
@@ -87,6 +148,7 @@ Description: "Pôle Médecine du CHU Dijon."
 * type[poleType].coding.code = #POLE
 
 * extension[codeInterne].valueString = "P-MED"
+* extension[codeValidite].valueCode = #V
 
 * partOf = Reference(ExempleEntiteGeographiqueBocage)
 

@@ -8,7 +8,7 @@
 //   entiteJuridique       → partOf (référence Entité Juridique)
 //   NUETET (PK)      → identifier[etaCode]
 //   DATDET/DATFET    → extension[usePeriod]  (organization-period, hérité de FR Core)
-//   INVAET (F/I/V)   → active + extension[codeValidite]
+//   INVAET (I/V)   → active + extension[codeValidite]
 //   LIETET           → name
 //   LRETET           → alias[0] + extension[shortName] (FR Core)
 //   NUFIET           → identifier[finess]
@@ -17,7 +17,7 @@
 //   TVAIET           → identifier[tva]
 //   (libellé de diffusion) → extension[libelleDiffusion] (strh-libelle-diffusion, commune à la structure)
 //   (bureau distributeur)  → address.line.extension[bureauDistributeur] (HL7 ADXP deliveryInstallationArea)
-//   SSSA_SESASSA     → extension[secteurSanitaire]
+//   SSSA_SESASSA     → extension[secteurSanitaire] (référence vers SecteurSanitaireProfile)
 //   CNAFET           → extension[codeNaf]
 //   EANGET           → identifier[eanGencod]
 //   LILOET           → extension[libelleLocalisation]
@@ -116,7 +116,7 @@ La période est portée par l'extension `usePeriod` (organization-period, hérit
 // ── Statut actif ──────────────────────────────────────────────────────────────
 
 * active 0..1 MS
-* active ^short = "Site actif — false si INVAET=F (Fermé) ou INVAET=I (Invalide)"
+* active ^short = "Site actif — false si INVAET=I (Invalide)"
 
 // ── Adresse ───────────────────────────────────────────────────────────────────
 
@@ -164,8 +164,8 @@ La période est portée par l'extension `usePeriod` (organization-period, hérit
     EGCoeffGeoT2AExtension           named coefficientGeoT2A      0..1 MS and
     EGCoeffTransitionT2AExtension    named coefficientTransitionT2A 0..1 MS
 
-* extension[codeValidite]            ^short = "Code validité (INVAET : F=Fermé / I=Invalide / V=Valide)"
-* extension[secteurSanitaire]        ^short = "Secteur sanitaire (SSSA_SESASSA — FK SSSA)"
+* extension[codeValidite]            ^short = "Code validité (INVAET : I=Invalide / V=Valide)"
+* extension[secteurSanitaire]        ^short = "Secteur sanitaire (référence, SSSA_SESASSA — FK SSSA)"
 * extension[codeNaf]                 ^short = "Code NAF (CNAFET — 6 chars)"
 * extension[libelleLocalisation]     ^short = "Libellé de localisation (LILOET — 40 chars)"
 * extension[indicateurSae]           ^short = "Déclarer séparément dans la SAE (DSAEET : O/N)"

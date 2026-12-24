@@ -13,15 +13,17 @@ ig-md-fhir-cpage/
     │   │   ├── CPageEntiteJuridiqueProfile.fsh    # Parent : EntiteJuridiqueProfile (commun)
     │   │   ├── CPageEntiteGeographiqueProfile.fsh # Parent : EntiteGeographiqueProfile (commun)
     │   │   ├── CPageUFProfile.fsh                 # Parent : UFProfile (commun)
-    │   │   └── CPageSecteurBudgetaireProfile.fsh  # Parent : SecteurBudgetaireProfile (commun)
-    │   ├── extensions/                     # 4 fichiers, 13 définitions Extension
-    │   │   ├── CPageEntiteJuridiqueExtensions.fsh    # 6 extensions (receveur, organismes patronaux, TVA, BIC, M22, TPG)
+    │   │   ├── CPageSecteurBudgetaireProfile.fsh  # Parent : SecteurBudgetaireProfile (commun)
+    │   │   └── CPageLitProfile.fsh                # Parent : LitProfile (commun)
+    │   ├── extensions/                     # 4 fichiers, 29 définitions Extension
+    │   │   ├── CPageEntiteJuridiqueExtensions.fsh    # 16 extensions (receveur, organismes patronaux, TVA, ASAP, M22, TPG, statut juridique, CPCM, PMSI, CEDEX, DOM/TOM, numéros émetteur, horaires, lot, canton, région)
     │   │   ├── CPageEntiteGeographiqueExtensions.fsh # 3 extensions (dates T2A, coefficients, TVA)
     │   │   ├── CPageUFExtensions.fsh                 # 3 extensions (modules MAL / ECO / PER)
-    │   │   └── CPageSecteurBudgetaireExtensions.fsh  # 1 extension (code de l'établissement de rattachement)
-    │   ├── codesystems/                    # 2 fichiers (paramètres applicatifs)
-    │   ├── valuesets/                      # 2 fichiers, un par CodeSystem
-    │   ├── examples/                       # vide à ce jour — aucun exemple FSH publié
+    │   │   ├── CPageSecteurBudgetaireExtensions.fsh  # 1 extension (code de l'établissement de rattachement)
+    │   │   └── CPageLitExtensions.fsh                # 1 extension (type de lit, CARALL)
+    │   ├── codesystems/                    # 5 fichiers (paramètres applicatifs, catégorie PMSI, localisation DOM/TOM, type de lit)
+    │   ├── valuesets/                      # 6 fichiers, un par CodeSystem et le statut juridique (TRE_R72)
+    │   ├── examples/                       # ExempleEntiteJuridique.fsh (entité juridique CPage complète), lettres budgétaires, paramètres applicatifs
     │   └── aliases.fsh                     # alias FHIR/HL7 + alias legacy vers l'IG commun
     └── pages/                              # Pages narratives publiées
         ├── index.md               # Accueil : architecture, catalogue des profils, mapping
