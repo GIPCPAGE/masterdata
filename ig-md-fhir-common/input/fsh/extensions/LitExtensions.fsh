@@ -9,56 +9,14 @@
 Extension: LitCodeValiditeExtension
 Id: lit-code-validite
 Title: "Code de validité du lit"
-Description: "Code de validité (VALILL : F=Fermé / I=Invalide / V=Valide)."
+Description: "Code de validité (VALILL : I=Invalide / V=Valide)."
 Context: Location
 * value[x] only code
 * valueCode from EGCodeValiditeVS (required)
 * valueCode ^short = "Code validité (VALILL)"
 
-Extension: LitTypeLitExtension
-Id: lit-type-lit
-Title: "Type de lit"
-Description: """
-Type de lit (CARALL — 2 chars).
-Valeurs : A | B | H | I | P | S | U | C | R.
-"""
-Context: Location
-* value[x] only code
-* valueCode from LitTypeVS (required)
-* valueCode ^short = "Type de lit (CARALL)"
-
-ValueSet: LitTypeVS
-Id: lit-type-vs
-Title: "Type de lit (CARALL)"
-Description: "Types de lit possibles selon le code CARALL : Standard, Bébé, Hospitalisation, Isolement, Pédiatrie, Soins, Urgences, Chirurgie, Rééducation."
-* ^experimental = false
-* ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
-* LitTypeCS#A "Standard (A)"
-* LitTypeCS#B "Bébé (B)"
-* LitTypeCS#H "Hospitalisation (H)"
-* LitTypeCS#I "Isolement (I)"
-* LitTypeCS#P "Pédiatrie (P)"
-* LitTypeCS#S "Soins (S)"
-* LitTypeCS#U "Urgences (U)"
-* LitTypeCS#C "Chirurgie (C)"
-* LitTypeCS#R "Rééducation (R)"
-
-CodeSystem: LitTypeCS
-Id: lit-type-cs
-Title: "Type de lit (CARALL)"
-Description: "Code de type de lit (CARALL) : A=Standard, B=Bébé, H=Hospitalisation, I=Isolement, P=Pédiatrie, S=Soins, U=Urgences, C=Chirurgie, R=Rééducation."
-* ^experimental = false
-* ^caseSensitive = true
-* ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-* #A "Standard"
-* #B "Bébé"
-* #H "Hospitalisation"
-* #I "Isolement"
-* #P "Pédiatrie"
-* #S "Soins"
-* #U "Urgences"
-* #C "Chirurgie"
-* #R "Rééducation"
+// Type de lit (CARALL) : liste propre à CPage, définie dans l'IG CPage seul (TypeLitCS, extension
+// cpage-lit-type-lit du profil CPageLitProfile), décision PB-Q03 du type de lit.
 
 Extension: LitIndicateurSeancesExtension
 Id: lit-indicateur-seances

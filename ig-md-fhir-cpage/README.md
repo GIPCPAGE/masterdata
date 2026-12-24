@@ -23,13 +23,15 @@ publié sur <https://gipcpage.github.io/masterdata/>.
 
 ## Contenu
 
-- `input/fsh/profiles/` — 4 profils de structure hospitalière : `CPageEntiteJuridiqueProfile`,
-  `CPageEntiteGeographiqueProfile`, `CPageUFProfile`, `CPageSecteurBudgetaireProfile`.
+- `input/fsh/profiles/` — profils de structure hospitalière : `CPageEntiteJuridiqueProfile`,
+  `CPageEntiteGeographiqueProfile`, `CPageUFProfile`, `CPageSecteurBudgetaireProfile`,
+  `CPageLettreBudgetaireEntiteJuridiqueProfile`, `CPageLitProfile`.
 - `input/fsh/extensions/` — 4 fichiers portant 13 définitions d'`Extension`
   (certains fichiers en regroupent plusieurs, un par table/module Oracle : voir
   [`STRUCTURE.md`](STRUCTURE.md)).
-- `input/fsh/codesystems/` et `input/fsh/valuesets/` — 3 terminologies CPage
-  (type et type de donnée des paramètres applicatifs).
+- `input/fsh/codesystems/` et `input/fsh/valuesets/` — terminologies CPage
+  (type et type de donnée des paramètres applicatifs, type de lit, catégorie PMSI et localisation DOM/TOM
+  de l'entité juridique, statut juridique).
 - `input/pages/` — pages narratives publiées (`index.md`, `downloads.md`).
 
 ## Mapping Oracle → FHIR

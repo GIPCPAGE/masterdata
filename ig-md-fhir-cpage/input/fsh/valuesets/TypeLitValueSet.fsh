@@ -12,4 +12,12 @@ Description: "Types de lit actifs : nature d'un lit d'hospitalisation (lettre un
 * ^experimental = false
 * ^language = #fr-FR
 * ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
-* include codes from system TypeLitCS
+* TypeLitCS#A "Autre"
+* TypeLitCS#B "Berceau"
+* TypeLitCS#C "Lit de séance"
+* TypeLitCS#H "Lit pour personne à mobilité réduite"
+* TypeLitCS#I "Isolement"
+* TypeLitCS#P "Privé"
+* TypeLitCS#R "Chaise roulante"
+* TypeLitCS#S "Supplémentaire"
+* TypeLitCS#U "Lit d'urgence (brancard)"

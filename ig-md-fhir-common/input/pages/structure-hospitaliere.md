@@ -113,6 +113,7 @@ leurs UF membres, sur le même modèle que `GHTProfile` qui liste ses Entités J
 | `SecteurBudgetaireProfile` | `StructureHospitaliereOrganizationProfile` | `SSBU` (non vérifiée contre un DDL indépendant) | Regroupement budgétaire à identité administrative propre (adresse, SIRET, FINESS, APE, URSSAF) ; parent des centres de responsabilité ; rattaché à une entité géographique ou à un groupement hospitalier, jamais aux deux ; facultatif |
 | `UniteGestionProfile` | `StructureHospitaliereOrganizationProfile` | absent d'Oracle (voisin : SETG) | Niveau de gestion rattaché à une entité géographique, parent des unités fonctionnelles (`member`) ; type activé par tenant, hors modèle minimal |
 | `DirectionTransversaleProfile` | `StructureHospitaliereOrganizationProfile` | `SDTR` | Direction fonctionnelle qui traverse les pôles et regroupe des centres de responsabilité (`member`) ; rattachée à une entité juridique ; type activé par tenant, hors modèle minimal |
+| `SecteurSanitaireProfile` | `StructureHospitaliereOrganizationProfile` | `SSSA` | Secteur sanitaire auquel appartient une entité géographique, qui le référence par l'extension `eg-secteur-sanitaire` (`ETA.SSSA_SESASSA`) ; code de 3 caractères ; hors hiérarchie (ni parent ni membre) ; type activé par tenant, hors modèle minimal |
 | `SectionAnalyseProfile` | `StructureHospitaliereOrganizationProfile` | `SAN` | Dimension de comptabilité analytique, rattachée à un centre de responsabilité (facultatif) ; compte analytique et code du groupement hospitalier en attributs locaux ; type activé par tenant, hors modèle minimal |
 | `StructureHospitaliereOrganizationProfile` | `FRCoreOrganizationProfile` | *(socle, non instancié directement)* | Profil de base commun à Pôle, Service, CR, CAC, Département, UM |
 | `PoleProfile` | `StructureHospitaliereOrganizationProfile` | `STR.POA` | Macro-structure médicale (loi HPST), rattachée à une entité juridique |
@@ -138,7 +139,7 @@ CR, UF, Chambre, Lit) reproduit donc systématiquement la même paire d'extensio
 
 - une extension **`*PeriodeValidite`** (`dateDebut` 1..1, `dateFin` 0..1) portant la période de
   validité de cette version de l'enregistrement ;
-- une extension **`*CodeValidite`**, valeur `F` (Fermé) / `I` (Invalide) / `V` (Valide), qui vient en
+- une extension **`*CodeValidite`**, valeur `I` (Invalide) / `V` (Valide), qui vient en
   complément du champ standard FHIR `active`/`status`.
 
 Ce doublement (extension de code de validité **et** élément FHIR standard `active`) reflète une
@@ -150,17 +151,35 @@ consommateurs.
 
 | Entité | Extensions propres (hors paire période/validité) |
 |---|---|
-| Entité Juridique | Statut juridique, code APE/NAF, numéro CPCM, catégorie PMSI (10/20/21/22/30/40), code CEDEX, localisation DOM/TOM, numéros émetteur EH, indicateur arrondissement, Centres de Responsabilité membres (`member`) |
+| Entité Juridique | Code APE/NAF, organismes sociaux de portée CORE (CNAVTS, IRCANTEC, URSSAF), Centres de Responsabilité membres (`member`) |
 | Entité Géographique | Secteur sanitaire, code NAF, libellé de localisation, indicateur SAE, horaires d'ouverture, coefficients géographique et de transition T2A |
-| Pôle | Code de validité, UF et services membres (`member`) ; attributs locaux : date CME (extension commune), médecin coordonnateur |
+| Pôle | Code de validité (V ou I, obligatoire), UF et services membres (`member`) ; attributs locaux : date CME (extension commune), médecin coordonnateur |
 | Service | Sigle, type de service (Direction/Service), code de validité, UF membres (`member`) ; attributs locaux : disciplines d'équipement, chef adjoint, date CME, site internet |
 | Secteur | Responsable du secteur (contact), UF membres (`member`) |
 | Centre d'Activité | Code de validité, UF membres (`member`) |
+| Direction transversale | Code de validité (V ou I, obligatoire), Centres de Responsabilité membres (`member`) |
 | Centre de Responsabilité | Code de validité, lettre budgétaire (obligatoire dans CPage), code secteur budgétaire, code direction transversale ; attributs locaux : discipline d'équipement (extension FR Core), code du groupement hospitalier, nom du responsable (contact) |
 | Unité Fonctionnelle | Site de localisation géographique (obligatoire), pôle optionnel, type d'UF médicale, indicateur séances, classe dominante, lits urgence, activité libérale, maternité, confidentialité, UF de responsabilité, lettre budgétaire (obligatoire), domaine d'activité, libellé très long, type d'autorisation UM, type d'autorisation urgence, catégorie d'UF, regroupements analytiques (RU1/RU2/urgence, centre d'activité, département, section de prix de revient...) |
 | Chambre | Indicateur chambre individuelle, code de validité ; période de validité par l'extension commune aux entités physiques |
-| Lit | Type de lit (9 valeurs : standard, bébé, hospitalisation, isolement, pédiatrie, soins, urgences, chirurgie, rééducation), indicateur lit de séances, date d'indisponibilité, type d'autorisation |
+| Lit | Indicateur lit de séances, date d'indisponibilité, type d'autorisation ; le type de lit, liste propre à CPage, est défini par l'IG CPage (profil `CPageLitProfile`) |
 | Toutes (Organization et Location) | `StrHCodeInterneExtension` — code interne SIH source, générique |
+
+### Lettres budgétaires d'une entité juridique
+
+La nomenclature nationale des lettres budgétaires (instruction M21) est le CodeSystem `lettre-budgetaire-cs`. Chaque
+entité juridique retient parmi ces lettres celles que ses secteurs budgétaires, centres de responsabilité et unités
+fonctionnelles peuvent porter. Cette sélection est publiée en un `ValueSet` par entité juridique
+(`LettreBudgetaireEntiteJuridiqueProfile`) qui sélectionne des concepts du CodeSystem :
+
+| Élément | Porté par |
+|---|---|
+| Entité juridique propriétaire | extension `lbej-entite-juridique` du `ValueSet` |
+| Lettre | `compose.include.concept.code` |
+| Libellé | `compose.include.concept.display`, celui de la lettre nationale, jamais saisi |
+| Début et fin de validité de la lettre retenue | extensions `lbej-date-debut-validite` et `lbej-date-fin-validite` du concept |
+
+Une lettre retirée de la liste garde son historique et reçoit une date de fin. Les informations propres à
+l'implémentation CPage (code transmis au comptable public, SIRET, créancier SEPA...) sont ajoutées par l'IG CPage.
 
 ### L'opération `$hierarchy`
 

@@ -9,10 +9,10 @@
 //   LIBCLL       → name
 //   LIBRLL       → alias[0] (libelleReduit)
 //   DAEFLL/DAFILL → extension[periodeValidite] (strh-periode-validite, socle des entités physiques)
-//   VALILL (F/I/V) → status + extension[codeValidite]
+//   VALILL (I/V) → status + extension[codeValidite]
 //   DAINLL        → extension[dateIndisponibilite] (optionnel)
 //   NUTELL        → telecom.phone
-//   CARALL (A/B/H/I/P/S/U/C/R) → extension[typeLit]
+//   CARALL (type de lit)       → IG CPage : extension[typeLit] de CPageLitProfile (liste propre à CPage)
 //   LISELL (O/N) → extension[indicateurSeances]
 //   REACLL (3 chars) → extension[typeAutorisation]
 //
@@ -78,7 +78,7 @@ Hérite de `StructureHospitaliereSiteProfile` (issu de `FRCoreLocationProfile`).
 // ── Statut ────────────────────────────────────────────────────────────────────
 
 * status 0..1 MS
-* status ^short = "active si VALILL=V, inactive si VALILL=F ou VALILL=I"
+* status ^short = "active si VALILL=V, inactive si VALILL=I"
 
 // ── Télécom du lit ────────────────────────────────────────────────────────────
 
@@ -90,15 +90,13 @@ Hérite de `StructureHospitaliereSiteProfile` (issu de `FRCoreLocationProfile`).
 
 * extension contains
     LitCodeValiditeExtension          named codeValidite          0..1 MS and
-    LitTypeLitExtension               named typeLit               0..1 MS and
     LitIndicateurSeancesExtension     named indicateurSeances     0..1 MS and
     LitDateIndisponibiliteExtension   named dateIndisponibilite   0..1 MS and
     LitTypeAutorisationExtension      named typeAutorisation      0..1 MS
 
 * extension[periodeValidite]     ^short = "Période de validité (DAEFLL / DAFILL), extension commune aux entités physiques"
 * extension[libelleDiffusion]    ^short = "Libellé de diffusion"
-* extension[codeValidite]        ^short = "Code validité (VALILL : F=Fermé / I=Invalide / V=Valide)"
-* extension[typeLit]             ^short = "Type de lit (CARALL : A/B/H/I/P/S/U/C/R)"
+* extension[codeValidite]        ^short = "Code validité (VALILL : I=Invalide / V=Valide)"
 * extension[indicateurSeances]   ^short = "Lit de séances (LISELL : O/N)"
 * extension[dateIndisponibilite] ^short = "Date d'indisponibilité (DAINLL)"
 * extension[typeAutorisation]    ^short = "Type d'autorisation du lit (REACLL — 3 chars)"

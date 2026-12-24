@@ -25,6 +25,7 @@ parameters:
   shownav: true
 
 dependencies:
+  hl7.fhir.fr.core: 2.2.0
   ig.mdm.fhir.common: dev
 
 pages:
