@@ -8,7 +8,7 @@
 Extension: EGCodeValiditeExtension
 Id: eg-code-validite
 Title: "Code de validité du site"
-Description: "Code de validité du site géographique (INVAET : F=Fermé / I=Invalide / V=Valide)."
+Description: "Code de validité du site géographique (INVAET : I=Invalide / V=Valide)."
 Context: Organization
 
 * value[x] only code
@@ -17,22 +17,20 @@ Context: Organization
 
 ValueSet: EGCodeValiditeVS
 Id: eg-code-validite-vs
-Title: "Code de validité (INVAET)"
-Description: "Codes de validité d'un site géographique (INVAET) : Fermé, Invalide ou Valide."
+Title: "Code de validité de la structure hospitalière"
+Description: "Codes de validité d'une entité de la structure hospitalière : Invalide ou Valide. La valeur F (fictive) de CPage n'est pas reprise dans Master Data (MS-636)."
 * ^experimental = false
 * ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
-* EGCodeValiditeCS#F "Fermé"
 * EGCodeValiditeCS#I "Invalide"
 * EGCodeValiditeCS#V "Valide"
 
 CodeSystem: EGCodeValiditeCS
 Id: eg-code-validite-cs
-Title: "Code de validité du site"
-Description: "Code de validité du site géographique (INVAET) : F=Fermé, I=Invalide, V=Valide."
+Title: "Code de validité de la structure hospitalière"
+Description: "Code de validité d'une entité de la structure hospitalière : I=Invalide, V=Valide. La valeur F (fictive) de CPage n'est pas reprise dans Master Data (MS-636)."
 * ^experimental = false
 * ^caseSensitive = true
 * ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-* #F "Fermé"
 * #I "Invalide"
 * #V "Valide"
 
@@ -41,11 +39,11 @@ Description: "Code de validité du site géographique (INVAET) : F=Fermé, I=Inv
 Extension: EGSecteurSanitaireExtension
 Id: eg-secteur-sanitaire
 Title: "Secteur sanitaire"
-Description: "Code du secteur sanitaire auquel appartient le site (SSSA_SESASSA — FK table SSSA, 3 chars)."
+Description: "Secteur sanitaire auquel appartient le site (SSSA_SESASSA — FK table SSSA). Le secteur sanitaire est une ressource de la structure : l'extension le référence, comme les autres rattachements de la structure."
 Context: Organization
 
-* value[x] only string
-* valueString ^short = "Code secteur sanitaire (SSSA_SESASSA — 3 chars)"
+* value[x] only Reference(SecteurSanitaireProfile)
+* valueReference ^short = "Secteur sanitaire"
 
 // ── Code NAF (CNAFET) ────────────────────────────────────────────────────────
 

@@ -98,6 +98,33 @@ Description: "Site géographique Bocage Central du CHU Dijon."
 
 * partOf = Reference(ExempleEntiteJuridiqueCHUDijon)
 
+* extension[secteurSanitaire].valueReference = Reference(ExempleSecteurSanitaireDijon)
+
+// ── Secteur sanitaire ─────────────────────────────────────────────────────────
+
+Instance: ExempleSecteurSanitaireDijon
+InstanceOf: SecteurSanitaireProfile
+Usage: #example
+Title: "Exemple Secteur sanitaire — Dijon"
+Description: "Secteur sanitaire (liste SSSA) auquel appartient le site Bocage Central. Hors de la hiérarchie de la structure : sans partOf."
+
+* id = "secteur-sanitaire-dijon"
+* meta.profile = "https://www.cpage.fr/ig/masterdata/common/StructureDefinition/strh-secteur-sanitaire-profile"
+* active = true
+* name = "Secteur sanitaire de Dijon"
+* alias = "Sect. Dijon"
+
+* identifier[strHId].system = "https://www.cpage.fr/ig/masterdata/common/identifiers/strh"
+* identifier[strHId].value = "chu-dijon-ss-001"
+
+* identifier[ssCode].system = "https://www.cpage.fr/ig/masterdata/common/identifiers/ss-code"
+* identifier[ssCode].value = "21A"
+
+* type[secteurSanitaireType].coding.system = "https://hl7.fr/ig/fhir/core/CodeSystem/fr-core-cs-v2-3307"
+* type[secteurSanitaireType].coding.code = #SECTEUR-SANITAIRE
+
+* extension[shortName].valueString = "Sect. Dijon"
+
 // ── Pôle ──────────────────────────────────────────────────────────────────────
 
 Instance: ExemplePoleMedecine
@@ -121,6 +148,7 @@ Description: "Pôle Médecine du CHU Dijon."
 * type[poleType].coding.code = #POLE
 
 * extension[codeInterne].valueString = "P-MED"
+* extension[codeValidite].valueCode = #V
 
 * partOf = Reference(ExempleEntiteGeographiqueBocage)
 

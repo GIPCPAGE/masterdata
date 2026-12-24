@@ -113,6 +113,7 @@ leurs UF membres, sur le même modèle que `GHTProfile` qui liste ses Entités J
 | `SecteurBudgetaireProfile` | `StructureHospitaliereOrganizationProfile` | `SSBU` (non vérifiée contre un DDL indépendant) | Regroupement budgétaire à identité administrative propre (adresse, SIRET, FINESS, APE, URSSAF) ; parent des centres de responsabilité ; rattaché à une entité géographique ou à un groupement hospitalier, jamais aux deux ; facultatif |
 | `UniteGestionProfile` | `StructureHospitaliereOrganizationProfile` | absent d'Oracle (voisin : SETG) | Niveau de gestion rattaché à une entité géographique, parent des unités fonctionnelles (`member`) ; type activé par tenant, hors modèle minimal |
 | `DirectionTransversaleProfile` | `StructureHospitaliereOrganizationProfile` | `SDTR` | Direction fonctionnelle qui traverse les pôles et regroupe des centres de responsabilité (`member`) ; rattachée à une entité juridique ; type activé par tenant, hors modèle minimal |
+| `SecteurSanitaireProfile` | `StructureHospitaliereOrganizationProfile` | `SSSA` | Secteur sanitaire auquel appartient une entité géographique, qui le référence par l'extension `eg-secteur-sanitaire` (`ETA.SSSA_SESASSA`) ; code de 3 caractères ; hors hiérarchie (ni parent ni membre) ; type activé par tenant, hors modèle minimal |
 | `SectionAnalyseProfile` | `StructureHospitaliereOrganizationProfile` | `SAN` | Dimension de comptabilité analytique, rattachée à un centre de responsabilité (facultatif) ; compte analytique et code du groupement hospitalier en attributs locaux ; type activé par tenant, hors modèle minimal |
 | `StructureHospitaliereOrganizationProfile` | `FRCoreOrganizationProfile` | *(socle, non instancié directement)* | Profil de base commun à Pôle, Service, CR, CAC, Département, UM |
 | `PoleProfile` | `StructureHospitaliereOrganizationProfile` | `STR.POA` | Macro-structure médicale (loi HPST), rattachée à une entité juridique |
@@ -138,7 +139,7 @@ CR, UF, Chambre, Lit) reproduit donc systématiquement la même paire d'extensio
 
 - une extension **`*PeriodeValidite`** (`dateDebut` 1..1, `dateFin` 0..1) portant la période de
   validité de cette version de l'enregistrement ;
-- une extension **`*CodeValidite`**, valeur `F` (Fermé) / `I` (Invalide) / `V` (Valide), qui vient en
+- une extension **`*CodeValidite`**, valeur `I` (Invalide) / `V` (Valide), qui vient en
   complément du champ standard FHIR `active`/`status`.
 
 Ce doublement (extension de code de validité **et** élément FHIR standard `active`) reflète une
@@ -152,10 +153,11 @@ consommateurs.
 |---|---|
 | Entité Juridique | Code APE/NAF, organismes sociaux de portée CORE (CNAVTS, IRCANTEC, URSSAF), Centres de Responsabilité membres (`member`) |
 | Entité Géographique | Secteur sanitaire, code NAF, libellé de localisation, indicateur SAE, horaires d'ouverture, coefficients géographique et de transition T2A |
-| Pôle | Code de validité, UF et services membres (`member`) ; attributs locaux : date CME (extension commune), médecin coordonnateur |
+| Pôle | Code de validité (V ou I, obligatoire), UF et services membres (`member`) ; attributs locaux : date CME (extension commune), médecin coordonnateur |
 | Service | Sigle, type de service (Direction/Service), code de validité, UF membres (`member`) ; attributs locaux : disciplines d'équipement, chef adjoint, date CME, site internet |
 | Secteur | Responsable du secteur (contact), UF membres (`member`) |
 | Centre d'Activité | Code de validité, UF membres (`member`) |
+| Direction transversale | Code de validité (V ou I, obligatoire), Centres de Responsabilité membres (`member`) |
 | Centre de Responsabilité | Code de validité, lettre budgétaire (obligatoire dans CPage), code secteur budgétaire, code direction transversale ; attributs locaux : discipline d'équipement (extension FR Core), code du groupement hospitalier, nom du responsable (contact) |
 | Unité Fonctionnelle | Site de localisation géographique (obligatoire), pôle optionnel, type d'UF médicale, indicateur séances, classe dominante, lits urgence, activité libérale, maternité, confidentialité, UF de responsabilité, lettre budgétaire (obligatoire), domaine d'activité, libellé très long, type d'autorisation UM, type d'autorisation urgence, catégorie d'UF, regroupements analytiques (RU1/RU2/urgence, centre d'activité, département, section de prix de revient...) |
 | Chambre | Indicateur chambre individuelle, code de validité ; période de validité par l'extension commune aux entités physiques |
