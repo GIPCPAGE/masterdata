@@ -40,6 +40,8 @@ pages:
     title: Opérations de publication
   api-publication-batch.md:
     title: API FHIR de récupération des lots publiés
+  ingest-externe.md:
+    title: Soumission d'un lot par une application tierce
   nats-cases.md:
     title: Cas d'exemple NATS
   downloads.md:
@@ -50,6 +52,7 @@ menu:
   Documentation:
     Opérations de publication: operations.html
     API FHIR de récupération des lots publiés: api-publication-batch.html
+    Soumission d'un lot par une application tierce: ingest-externe.html
     Cas d'exemple NATS: nats-cases.html
   Ressources de conformité: artifacts.html
   Téléchargements: downloads.html
