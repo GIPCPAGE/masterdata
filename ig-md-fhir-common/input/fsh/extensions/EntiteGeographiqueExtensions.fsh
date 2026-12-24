@@ -17,7 +17,7 @@ Context: Organization
 
 ValueSet: EGCodeValiditeVS
 Id: eg-code-validite-vs
-Title: "Code de validité (INVAET)"
+Title: "Code de validité de la structure hospitalière"
 Description: "Codes de validité d'une entité de la structure hospitalière : Invalide ou Valide. La valeur F (fictive) de CPage n'est pas reprise dans Master Data (MS-636)."
 * ^experimental = false
 * ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
@@ -26,7 +26,7 @@ Description: "Codes de validité d'une entité de la structure hospitalière : I
 
 CodeSystem: EGCodeValiditeCS
 Id: eg-code-validite-cs
-Title: "Code de validité du site"
+Title: "Code de validité de la structure hospitalière"
 Description: "Code de validité d'une entité de la structure hospitalière : I=Invalide, V=Valide. La valeur F (fictive) de CPage n'est pas reprise dans Master Data (MS-636)."
 * ^experimental = false
 * ^caseSensitive = true

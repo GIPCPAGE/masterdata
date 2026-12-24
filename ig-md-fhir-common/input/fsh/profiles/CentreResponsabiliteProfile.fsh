@@ -96,7 +96,7 @@ FR Core) et le code de validité par `extension[codeValidite]` (I/V).
 // ── Statut ────────────────────────────────────────────────────────────────────
 
 * active 0..1 MS
-* active ^short = "CR actif — false si INVACR=F ou INVACR=I"
+* active ^short = "CR actif — false si INVACR=I"
 
 // ── Agent responsable → contact ───────────────────────────────────────────────
 

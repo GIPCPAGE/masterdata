@@ -85,7 +85,7 @@ et les UF sont rattachées au service via `serviceId`.
 // ── Statut ────────────────────────────────────────────────────────────────────
 
 * active 0..1 MS
-* active ^short = "Service actif — false si INVASE=F ou INVASE=I"
+* active ^short = "Service actif — false si INVASE=I"
 
 // ── Télécom ───────────────────────────────────────────────────────────────────
 

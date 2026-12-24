@@ -78,7 +78,7 @@ Hérite de `StructureHospitaliereSiteProfile` (issu de `FRCoreLocationProfile`).
 // ── Statut ────────────────────────────────────────────────────────────────────
 
 * status 0..1 MS
-* status ^short = "active si VALILL=V, inactive si VALILL=F ou VALILL=I"
+* status ^short = "active si VALILL=V, inactive si VALILL=I"
 
 // ── Télécom du lit ────────────────────────────────────────────────────────────
 

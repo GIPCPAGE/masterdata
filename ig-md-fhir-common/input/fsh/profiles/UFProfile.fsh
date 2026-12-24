@@ -77,7 +77,7 @@ indicateur UF HEB/SOIN/ADMIN/MED, UF externe, demandeuse/exécutante acte).
 // ── Statut actif ──────────────────────────────────────────────────────────────
 
 * active 0..1 MS
-* active ^short = "UF active — false si INVAUF=F ou INVAUF=I"
+* active ^short = "UF active — false si INVAUF=I"
 
 // ── Télécoms ──────────────────────────────────────────────────────────────────
 

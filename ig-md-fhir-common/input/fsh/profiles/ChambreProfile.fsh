@@ -73,7 +73,7 @@ Hérite de `StructureHospitaliereSiteProfile` (issu de `FRCoreLocationProfile`).
 // ── Statut actif ──────────────────────────────────────────────────────────────
 
 * status 0..1 MS
-* status ^short = "active si VALIPI=V, inactive si VALIPI=F ou VALIPI=I"
+* status ^short = "active si VALIPI=V, inactive si VALIPI=I"
 
 // ── Extensions ────────────────────────────────────────────────────────────────
 
