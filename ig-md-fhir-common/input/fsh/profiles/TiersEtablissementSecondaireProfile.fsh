@@ -12,6 +12,9 @@ Il est rattaché à l'établissement principal (`TiersProfile`) par `partOf`. Il
 
 Règle de contrôle : quand il est renseigné, les 9 premiers chiffres du SIRET de l'établissement correspondent au SIREN du tiers."""
 
+* id ^short = "Identifiant de la ressource : ETAB-<ID_MD>"
+* id ^definition = "Identifiant technique de la ressource publiée par le Master Data, de la forme ETAB-<ID_MD> (ID_MD de l'établissement). Unique parmi toutes les Organization publiées. L'ID_MD seul est porté par identifier[etablissementId]."
+
 * identifier ^slicing.discriminator.type = #value
 * identifier ^slicing.discriminator.path = "system"
 * identifier ^slicing.rules = #open
@@ -47,7 +50,7 @@ Règle de contrôle : quand il est renseigné, les 9 premiers chiffres du SIRET 
 * partOf 1..1 MS
 * partOf only Reference(TiersProfile)
 * partOf ^short = "Établissement principal du tiers"
-* partOf ^definition = "Établissement principal du tiers auquel ce site est rattaché."
+* partOf ^definition = "Établissement principal du tiers auquel ce site est rattaché, référencé par l'id de sa ressource : Organization/TIERS-<ID_MD>."
 
 * address 1..1 MS
 * address ^short = "Adresse d'ordre 1 de l'établissement"
